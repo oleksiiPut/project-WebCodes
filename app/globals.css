@@ -1,0 +1,249 @@
+:root {
+  --color-text: #000;
+  --color-white: #fff;
+  --color-background: var(--color-white);
+  --color-surface: #fbf5ff;
+  --color-accent: #9a00ff;
+  --color-accent-light: #b84cff;
+  --color-accent-lighter: #f1deff;
+  --color-accent-darker: #3d0066;
+  --color-error: #b00101;
+  --color-placeholder: rgb(0 0 0 / 60%);
+  --color-border: rgb(0 0 0 / 15%);
+  --color-subtle: rgb(0 0 0 / 5%);
+  --opacity-disabled: 0.3;
+
+  --page-width: 375px;
+  --page-padding: 20px;
+  --section-padding-large: 112px;
+  --auth-max-width: 644px;
+  --auth-padding: 64px;
+  --radius-small: 8px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --button-height: 48px;
+  --button-padding: 6px 12px;
+  --input-padding: 8px;
+
+  --weight-light: 300;
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+  --text-tiny: 12px;
+  --text-small: 16px;
+  --text-regular: 16px;
+  --text-medium: 16px;
+  --leading-text: 1.5;
+  --display-xl: 28px;
+  --leading-xl: 1.2;
+  --tracking-heading: -0.01em;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --page-width: 768px;
+    --page-padding: 32px;
+    --display-xl: 44px;
+  }
+}
+
+@media (min-width: 1440px) {
+  :root {
+    --page-width: 1440px;
+    --page-padding: 64px;
+    --text-regular: 18px;
+    --text-medium: 20px;
+    --text-large: 26px;
+    --display-xxl: 56px;
+    --display-xl: 52px;
+    --display-lg: 48px;
+    --display-md: 40px;
+    --display-sm: 32px;
+    --display-xs: 26px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  --font-family: var(--font-inter), system-ui, sans-serif;
+  margin: 0;
+  min-width: 320px;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-family);
+  font-size: var(--text-regular);
+  line-height: var(--leading-text);
+  color: var(--color-text);
+  background-color: var(--color-background);
+}
+main {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+ul,
+ol,
+figure,
+blockquote {
+  margin: 0;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-heading);
+}
+ul,
+ol {
+  padding: 0;
+}
+:where(ul, ol)[role="list"] {
+  list-style: none;
+}
+a {
+  color: inherit;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  padding: 0;
+  background: none;
+  border: 0;
+}
+button:enabled,
+a[href],
+select:enabled {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: var(--opacity-disabled);
+}
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+img,
+picture {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+::placeholder {
+  color: var(--color-placeholder);
+  opacity: 1;
+}
+
+/* Shared classes are opt-in. Keep section backgrounds full width. */
+.container {
+  width: 100%;
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding-inline: var(--page-padding);
+}
+.section-large {
+  padding-block: var(--section-padding-large);
+}
+.surface {
+  background-color: var(--color-surface);
+}
+.display-xl {
+  font-size: var(--display-xl);
+  line-height: var(--leading-xl);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-heading);
+}
+.auth-content {
+  max-width: var(--auth-max-width);
+  margin-inline: auto;
+  padding-block: var(--auth-padding);
+}
+.auth-content .display-xl {
+  text-align: center;
+}
+
+.button-primary,
+.button-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: var(--button-height);
+  padding: var(--button-padding);
+  font-weight: var(--weight-medium);
+  border-radius: var(--radius-small);
+  text-decoration: none;
+}
+.button-primary {
+  color: var(--color-white);
+  background: var(--color-accent);
+  box-shadow: 0 0 0 1px var(--color-accent);
+}
+.button-primary:is(:hover, :focus-visible):not(:disabled) {
+  background: var(--color-accent-lighter);
+  color: var(--color-text);
+}
+.button-primary:active:not(:disabled) {
+  background: var(--color-accent-light);
+  color: var(--color-text);
+}
+.button-secondary {
+  background: var(--color-subtle);
+  box-shadow: 0 0 0 1px var(--color-border);
+}
+.button-secondary:is(:hover, :focus-visible):not(:disabled) {
+  background: var(--color-accent);
+  color: var(--color-white);
+  box-shadow: none;
+}
+.button-secondary:active:not(:disabled) {
+  background: var(--color-accent-darker);
+}
+.field {
+  width: 100%;
+  border: 0;
+  padding: var(--input-padding);
+  background: transparent;
+  border-radius: var(--radius-small);
+  box-shadow: 0 0 0 1px var(--color-border);
+}
+.field:focus {
+  box-shadow: 0 0 0 1px var(--color-accent);
+}
+.field[aria-invalid="true"] {
+  box-shadow: 0 0 0 1px var(--color-error);
+}
+.field-error {
+  color: var(--color-error);
+  font-size: var(--text-tiny);
+  line-height: var(--leading-text);
+}
+
+.auth-content .button-primary {
+  min-height: 44px;
+}
