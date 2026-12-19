@@ -1,0 +1,14 @@
+.header {
+  background-color: white;
+  padding: 22px 0;
+}
+
+.logo {
+  display: flex;
+}
+
+.navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}

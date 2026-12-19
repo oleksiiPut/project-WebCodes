@@ -1,8 +1,21 @@
-import Link from "next/link";
+import Link from 'next/link';
+import css from './Header.module.css';
+import AuthNavigation from '../AuthNavigation/AuthNavigation';
+
 export default function Header() {
   return (
-    <header>
-      <Link href="/">Щоденці</Link>
+    <header className={css.header}>
+      <div className="container">
+        <nav className={css.navigation}>
+          <Link href="/HomePage" className={css.logo}>
+            <svg width="160" height="35">
+              <use href="/sprite.svg#logo"></use>
+            </svg>
+          </Link>
+
+          <AuthNavigation />
+        </nav>
+      </div>
     </header>
   );
 }

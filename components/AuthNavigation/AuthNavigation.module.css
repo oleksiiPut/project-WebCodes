@@ -1,0 +1,105 @@
+.signList {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  list-style-type: none;
+}
+
+.wrapper {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.link {
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.5;
+  color: #000;
+  text-decoration: none;
+}
+
+.avatarImage {
+  border-radius: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.avatarSvg {
+  border-radius: 100%;
+}
+
+.item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.list {
+  display: flex;
+  gap: 32px;
+  list-style-type: none;
+}
+
+.authNav {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.avatarNavigation {
+  display: flex;
+}
+
+.avatarWrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-right: 8px;
+  border-right: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.logout {
+  display: flex;
+  align-items: center;
+  margin-left: 8px;
+  cursor: pointer;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 100%;
+}
+
+.name {
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #000;
+}
+
+.signInBtn {
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.5;
+  color: #000;
+  text-decoration: none;
+}
+
+.button {
+  border: 1px solid #9a00ff;
+  background: #9a00ff;
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.5;
+  color: #fff;
+  text-decoration: none;
+}
