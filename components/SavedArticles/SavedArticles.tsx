@@ -54,7 +54,6 @@ export default function SavedArticles() {
           className={`button-primary ${css.loadMore}`}
           onClick={() => setPage(page + 1)}
         >
-          {" "}
           Показати ще
         </button>
       )}
