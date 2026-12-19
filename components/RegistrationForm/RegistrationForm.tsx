@@ -55,7 +55,7 @@ export default function RegistrationForm() {
       });
       setUser(user);
       toast.success("Реєстрація успішна!");
-      router.push("/");
+      router.push("/profile");
     } catch (error) {
       toast.error(getErrorMessage(error));
     } finally {
