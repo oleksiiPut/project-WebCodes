@@ -1,96 +1,43 @@
+/* Shared colors and border radius */
 :root {
   --color-text: #000;
   --color-white: #fff;
-  --color-background: var(--color-white);
   --color-surface: #fbf5ff;
   --color-accent: #9a00ff;
-  --color-accent-light: #b84cff;
   --color-accent-lighter: #f1deff;
-  --color-accent-darker: #3d0066;
   --color-error: #b00101;
   --color-placeholder: rgb(0 0 0 / 60%);
   --color-border: rgb(0 0 0 / 15%);
-  --color-subtle: rgb(0 0 0 / 5%);
-  --opacity-disabled: 0.3;
-
-  --page-width: 375px;
-  --page-padding: 20px;
-  --section-padding-large: 112px;
-  --auth-max-width: 644px;
-  --auth-padding: 64px;
   --radius-small: 8px;
-  --space-xs: 8px;
-  --space-sm: 12px;
-  --space-md: 16px;
-  --space-lg: 24px;
-  --space-xl: 32px;
-  --button-height: 48px;
-  --button-padding: 6px 12px;
-  --input-padding: 8px;
-
-  --weight-light: 300;
-  --weight-normal: 400;
-  --weight-medium: 500;
-  --weight-semibold: 600;
-  --weight-bold: 700;
-  --weight-extrabold: 800;
-  --text-tiny: 12px;
-  --text-small: 16px;
-  --text-regular: 16px;
-  --text-medium: 16px;
-  --leading-text: 1.5;
-  --display-xl: 28px;
-  --leading-xl: 1.2;
-  --tracking-heading: -0.01em;
 }
 
-@media (min-width: 768px) {
-  :root {
-    --page-width: 768px;
-    --page-padding: 32px;
-    --display-xl: 44px;
-  }
-}
-
-@media (min-width: 1440px) {
-  :root {
-    --page-width: 1440px;
-    --page-padding: 64px;
-    --text-regular: 18px;
-    --text-medium: 20px;
-    --text-large: 26px;
-    --display-xxl: 56px;
-    --display-xl: 52px;
-    --display-lg: 48px;
-    --display-md: 40px;
-    --display-sm: 32px;
-    --display-xs: 26px;
-  }
-}
-
+/* Box sizing */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
+
+/* Base styles */
 body {
-  --font-family: var(--font-inter), system-ui, sans-serif;
   margin: 0;
   min-width: 320px;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  font-family: var(--font-family);
-  font-size: var(--text-regular);
-  line-height: var(--leading-text);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
   color: var(--color-text);
-  background-color: var(--color-background);
+  background-color: var(--color-white);
 }
+
 main {
   flex: 1;
   width: 100%;
   min-width: 0;
 }
+
 h1,
 h2,
 h3,
@@ -104,25 +51,30 @@ figure,
 blockquote {
   margin: 0;
 }
+
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-  font-weight: var(--weight-bold);
-  letter-spacing: var(--tracking-heading);
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
+
 ul,
 ol {
   padding: 0;
 }
+
 :where(ul, ol)[role="list"] {
   list-style: none;
 }
+
 a {
   color: inherit;
 }
+
 button,
 input,
 textarea,
@@ -130,120 +82,172 @@ select {
   font: inherit;
   color: inherit;
 }
+
 button {
   padding: 0;
   background: none;
   border: 0;
 }
+
 button:enabled,
 a[href],
 select:enabled {
   cursor: pointer;
 }
+
 button:disabled {
   cursor: not-allowed;
-  opacity: var(--opacity-disabled);
+  opacity: 0.3;
 }
+
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
 }
+
 img,
 picture {
   display: block;
   max-width: 100%;
   height: auto;
 }
+
 ::placeholder {
   color: var(--color-placeholder);
   opacity: 1;
 }
 
-/* Shared classes are opt-in. Keep section backgrounds full width. */
+/* Shared layout: apply the container inside each section. */
 .container {
   width: 100%;
-  max-width: var(--page-width);
+  max-width: 375px;
   margin-inline: auto;
-  padding-inline: var(--page-padding);
+  padding-inline: 20px;
 }
+
 .section-large {
-  padding-block: var(--section-padding-large);
+  padding-block: 112px;
 }
+
 .surface {
   background-color: var(--color-surface);
 }
+
 .display-xl {
-  font-size: var(--display-xl);
-  line-height: var(--leading-xl);
-  font-weight: var(--weight-bold);
-  letter-spacing: var(--tracking-heading);
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
+
 .auth-content {
-  max-width: var(--auth-max-width);
+  max-width: 644px;
   margin-inline: auto;
-  padding-block: var(--auth-padding);
+  padding-block: 64px;
 }
+
 .auth-content .display-xl {
   text-align: center;
 }
 
+/* Buttons */
 .button-primary,
 .button-secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-xs);
-  min-height: var(--button-height);
-  padding: var(--button-padding);
-  font-weight: var(--weight-medium);
+  gap: 8px;
+  min-height: 48px;
+  padding: 6px 12px;
+  font-weight: 500;
   border-radius: var(--radius-small);
   text-decoration: none;
 }
+
 .button-primary {
   color: var(--color-white);
   background: var(--color-accent);
   box-shadow: 0 0 0 1px var(--color-accent);
 }
+
 .button-primary:is(:hover, :focus-visible):not(:disabled) {
   background: var(--color-accent-lighter);
   color: var(--color-text);
 }
+
 .button-primary:active:not(:disabled) {
-  background: var(--color-accent-light);
+  background: #b84cff;
   color: var(--color-text);
 }
+
 .button-secondary {
-  background: var(--color-subtle);
+  background: rgb(0 0 0 / 5%);
   box-shadow: 0 0 0 1px var(--color-border);
 }
+
 .button-secondary:is(:hover, :focus-visible):not(:disabled) {
   background: var(--color-accent);
   color: var(--color-white);
   box-shadow: none;
 }
+
 .button-secondary:active:not(:disabled) {
-  background: var(--color-accent-darker);
+  background: #3d0066;
 }
+
+/* The primary button is smaller in authentication forms. */
+.auth-content .button-primary {
+  min-height: 44px;
+}
+
+/* Form fields */
 .field {
   width: 100%;
   border: 0;
-  padding: var(--input-padding);
+  padding: 8px;
   background: transparent;
   border-radius: var(--radius-small);
   box-shadow: 0 0 0 1px var(--color-border);
 }
+
 .field:focus {
   box-shadow: 0 0 0 1px var(--color-accent);
 }
+
 .field[aria-invalid="true"] {
   box-shadow: 0 0 0 1px var(--color-error);
 }
+
 .field-error {
   color: var(--color-error);
-  font-size: var(--text-tiny);
-  line-height: var(--leading-text);
+  font-size: 12px;
+  line-height: 1.5;
 }
 
-.auth-content .button-primary {
-  min-height: 44px;
+/* Tablet */
+@media (min-width: 768px) {
+  .container {
+    max-width: 768px;
+    padding-inline: 32px;
+  }
+
+  .display-xl {
+    font-size: 44px;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1440px) {
+  body {
+    font-size: 18px;
+  }
+
+  .container {
+    max-width: 1440px;
+    padding-inline: 64px;
+  }
+
+  .display-xl {
+    font-size: 52px;
+  }
 }
