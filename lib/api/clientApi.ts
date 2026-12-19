@@ -1,5 +1,6 @@
 import axios from "axios";
 import type { User } from "@/types/user";
+import type { ArticlesResponse } from "@/types/article";
 const client = axios.create({
   baseURL: "/api",
   withCredentials: true,
@@ -7,5 +8,11 @@ const client = axios.create({
 });
 export async function getMe(signal?: AbortSignal) {
   const { data } = await client.get<User>("/auth/me", { signal });
+  return data;
+}
+export async function getSavedArticles(page = 1, perPage = 6) {
+  const { data } = await client.get<ArticlesResponse>("/users/me/saved", {
+    params: { page, perPage },
+  });
   return data;
 }
