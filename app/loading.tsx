@@ -1,3 +1,7 @@
+import Loader from "@/components/Loader/Loader";
+
 export default function Loading() {
-  return <p role="status">Завантаження…</p>;
+  return <Loader />;
 }
+
+
