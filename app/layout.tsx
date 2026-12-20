@@ -6,6 +6,7 @@ import AuthProvider from "@/components/AuthProvider/AuthProvider";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
 import type { ReactNode } from "react";
+import { Toaster } from "react-hot-toast";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -23,6 +24,7 @@ export default function Layout({ children }: { children: ReactNode }) {
             <Header />
             <main>{children}</main>
             <Footer />
+            <Toaster position="top-center" />
           </AuthProvider>
         </TanStackProvider>
       </body>
