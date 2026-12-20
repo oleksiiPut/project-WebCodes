@@ -1,0 +1,38 @@
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 100%;
+  padding: 40px 20px;
+  border-radius: 24px;
+  background-color: var(--color-accent-lighter);
+}
+
+.text {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.button {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .box {
+    max-width: 533px;
+    padding: 40px 32px;
+  }
+
+  .button {
+    width: auto;
+    align-self: flex-start;
+  }
+}
+
+@media (min-width: 1440px) {
+  .text {
+    font-size: 26px;
+  }
+}
