@@ -8,6 +8,7 @@ import toast from "react-hot-toast";
 import { register } from "@/lib/api/clientApi";
 import { useAuthStore } from "@/lib/store/authStore";
 import type { RegisterRequest } from "@/types/user";
+import Loader from "@/components/Loader/Loader";
 import css from "./RegistrationForm.module.css";
 
 
@@ -145,11 +146,9 @@ export default function RegistrationForm() {
               disabled={isSubmitting}
               aria-busy={isSubmitting}
             >
-              {isSubmitting && (
-                <span className={css.loader} aria-hidden="true" />
-              )}
               {isSubmitting ? "Зачекайте..." : "Зареєструватись"}
             </button>
+            {isSubmitting && <Loader />}
           </Form>
         )}
       </Formik>
