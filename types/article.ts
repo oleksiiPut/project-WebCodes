@@ -1,0 +1,21 @@
+export interface Article {
+  _id: string;
+  img: string;
+  title: string;
+  article: string;
+  category: {
+    _id: string;
+    name: string;
+  };
+  rate: number;
+  ownerId: { _id: string; name: string; avatarUrl?: string };
+  date: string;
+}
+
+export interface ArticlesResponse {
+  page: number;
+  perPage: number;
+  totalItems: number;
+  totalPages: number;
+  articles: Article[];
+}
