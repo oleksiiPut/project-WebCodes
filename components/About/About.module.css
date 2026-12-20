@@ -1,0 +1,46 @@
+.inner,
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-block: 8px;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.itemTitle {
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+@media (min-width: 768px) {
+  .list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1440px) {
+  .inner {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .text {
+    font-size: 20px;
+  }
+
+  .itemTitle {
+    font-size: 26px;
+  }
+}
