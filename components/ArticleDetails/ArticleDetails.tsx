@@ -17,7 +17,7 @@ export default function ArticleDetails({ article }: { article: ArticleDetailsDat
       <article>
         <header className={`${styles.hero} container`}>
           <div className={styles.intro}>
-            <h1 className="display-xl">{article.title}</h1>
+            <h1 className={styles.title}>{article.title}</h1>
             {(article.author || date) && (
               <div className={styles.meta}>
                 {article.author && (
