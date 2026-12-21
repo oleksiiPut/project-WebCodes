@@ -23,3 +23,14 @@ export async function getSavedArticles(page = 1, perPage = 6) {
   });
   return data;
 }
+
+export async function getPopularArticles(perPage = 3) {
+  const { data } = await client.get<ArticlesResponse>("/articles", {
+    params: {
+      page: 1,
+      perPage,
+      type: "popular",
+    },
+  });
+  return data;
+}
