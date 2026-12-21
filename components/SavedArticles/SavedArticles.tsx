@@ -28,14 +28,14 @@ export default function SavedArticles() {
   if (!data || data.articles.length === 0) {
     return (
       <MessageNoStories
-        text="У вас немає збережених статей, мершій збережіть вашу першу статтю"
+        text="У вас немає збережених статей, мерщій збережіть вашу першу статтю"
         buttonText="До статей"
         href="/articles"
       />
     );
   }
 
-  const hasMore = data.articles.length < data.totalItems;
+  const hasMore = data.articles.length < data.totalArticles;
 
   return (
     <div className={css.wrapper}>
