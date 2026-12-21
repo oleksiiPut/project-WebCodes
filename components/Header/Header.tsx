@@ -1,8 +1,9 @@
-import Link from "next/link";
+import { Logo } from "../Logo/Logo";
+
 export default function Header() {
   return (
     <header>
-      <Link href="/">Щоденці</Link>
+      <Logo />
     </header>
   );
 }
