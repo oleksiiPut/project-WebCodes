@@ -15,7 +15,7 @@ export interface Article {
 export interface ArticlesResponse {
   page: number;
   perPage: number;
-  totalItems: number;
+  totalArticles: number;
   totalPages: number;
   articles: Article[];
 }
