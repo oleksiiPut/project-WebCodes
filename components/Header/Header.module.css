@@ -1,6 +1,7 @@
 .header {
   background-color: white;
   padding: 22px 0;
+  position: relative;
 }
 
 .logo {

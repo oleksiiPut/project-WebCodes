@@ -6,9 +6,12 @@ import { useRouter } from 'next/navigation';
 import { useAuthStore } from '@/lib/store/authStore';
 import { logout } from '@/lib/api/clientApi';
 import Image from 'next/image';
+import { useState } from 'react';
 
 export default function AuthNavigation() {
   const router = useRouter();
+
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const { isAuthenticated, user } = useAuthStore();
   const clearIsAuthenticated = useAuthStore(
@@ -22,82 +25,209 @@ export default function AuthNavigation() {
   };
 
   return (
-    <div className={css.wrapper}>
-      <ul className={css.list}>
-        <li className={css.item}>
-          <Link href="/" className={css.link}>
-            Головна
-          </Link>
-        </li>
-        <li className={css.item}>
-          <Link href="/" className={css.link}>
-            Статті
-          </Link>
-        </li>
-        <li className={css.item}>
-          <Link href="/" className={css.link}>
-            Щоденці
-          </Link>
-        </li>
-        {isAuthenticated ? (
+    <>
+      <div className={css.wrapper}>
+        <ul className={css.list}>
           <li className={css.item}>
-            <Link href="/profile" className={css.link}>
-              Мій Профіль
+            <Link href="/" className={css.link}>
+              Головна
             </Link>
           </li>
+          <li className={css.item}>
+            <Link href="/" className={css.link}>
+              Статті
+            </Link>
+          </li>
+          <li className={css.item}>
+            <Link href="/" className={css.link}>
+              Щоденці
+            </Link>
+          </li>
+          {isAuthenticated ? (
+            <li className={css.item}>
+              <Link href="/profile" className={css.link}>
+                Мій Профіль
+              </Link>
+            </li>
+          ) : (
+            ''
+          )}
+        </ul>
+
+        {isAuthenticated ? (
+          <div className={css.authNav}>
+            <Link href="/" className={css.button}>
+              Опублікувати статтю
+            </Link>
+            <div className={css.avatarNavigation}>
+              <div className={css.avatarWrapper}>
+                <div className={css.avatar}>
+                  {user?.avatarUrl ? (
+                    <Image
+                      width="32"
+                      height="32"
+                      alt="user avatar"
+                      aria-label="user avatar"
+                      src={user?.avatarUrl}
+                      className={css.avatarImage}
+                    ></Image>
+                  ) : (
+                    <svg width="32" height="32" className={css.avatarSvg}>
+                      <use href="/sprite.svg#avatar"></use>
+                    </svg>
+                  )}
+                </div>
+                <p className={css.name}>{user?.name}</p>
+              </div>
+              <button className={css.logout} onClick={handleLogout}>
+                <svg width="24" height="24" aria-label="logout user">
+                  <use href="/sprite.svg#logout"></use>
+                </svg>
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className={css.authNav}>
+            <ul className={css.signList}>
+              <li>
+                <Link href="/sign-in" className={css.signInBtn}>
+                  Вхід
+                </Link>
+              </li>
+              <li>
+                <Link href="/sign-up" className={css.button}>
+                  Реєстрація
+                </Link>
+              </li>
+            </ul>
+          </div>
+        )}
+      </div>
+
+      <div className={css.tabletNav}>
+        {isAuthenticated ? (
+          <div className={css.postBtn}>
+            <Link href="/" className={css.button}>
+              Опублікувати статтю
+            </Link>
+          </div>
         ) : (
           ''
         )}
-      </ul>
+        <button
+          className={css.burger}
+          onClick={() => setIsMenuOpen(true)}
+          type="button"
+          aria-label="Відкрити меню"
+          aria-expanded={isMenuOpen}
+          aria-controls="mobile-navigation"
+        >
+          <svg width="24" height="24">
+            <use href="/sprite.svg#menu"></use>
+          </svg>
+        </button>
+      </div>
 
-      {isAuthenticated ? (
-        <div className={css.authNav}>
-          <Link href="/" className={css.button}>
-            Опублікувати статтю
-          </Link>
-          <div className={css.avatarNavigation}>
-            <div className={css.avatarWrapper}>
-              <div className={css.avatar}>
-                {user?.avatarUrl ? (
-                  <Image
-                    width="32"
-                    height="32"
-                    alt="user avatar"
-                    aria-label="user avatar"
-                    src={user?.avatarUrl}
-                    className={css.avatarImage}
-                  ></Image>
-                ) : (
-                  <svg width="32" height="32" className={css.avatarSvg}>
-                    <use href="/sprite.svg#avatar"></use>
-                  </svg>
-                )}
-              </div>
-              <p className={css.name}>{user?.name}</p>
+      {isMenuOpen ? (
+        <nav className={css.burgerNav} id="mobile-navigation">
+          <div className="container">
+            <div className={css.burgerHead}>
+              <Link href="/HomePage" className={css.logo}>
+                <svg width="160" height="35">
+                  <use href="/sprite.svg#logo"></use>
+                </svg>
+              </Link>
+
+              <button
+                className={css.burger}
+                onClick={() => setIsMenuOpen(false)}
+                type="button"
+                aria-label="Закрити меню"
+                aria-expanded={isMenuOpen}
+                aria-controls="mobile-navigation"
+              >
+                <svg width="24" height="24">
+                  <use href="/sprite.svg#X"></use>
+                </svg>
+              </button>
             </div>
-            <button className={css.logout} onClick={handleLogout}>
-              <svg width="24" height="24" aria-label="logout user">
-                <use href="/sprite.svg#logout"></use>
-              </svg>
-            </button>
+            <ul className={css.burgerList}>
+              <li className={css.item}>
+                <Link href="/" className={css.link}>
+                  Головна
+                </Link>
+              </li>
+              <li className={css.item}>
+                <Link href="/" className={css.link}>
+                  Статті
+                </Link>
+              </li>
+              <li className={css.item}>
+                <Link href="/" className={css.link}>
+                  Щоденці
+                </Link>
+              </li>
+
+              {isAuthenticated ? (
+                <li className={css.item}>
+                  <Link href="/profile" className={css.link}>
+                    Мій Профіль
+                  </Link>
+                </li>
+              ) : (
+                ''
+              )}
+            </ul>
+            <div className={css.burgerAuthNav}>
+              {isAuthenticated ? (
+                <>
+                  <Link href="/" className={css.button}>
+                    Опублікувати статтю
+                  </Link>
+
+                  <div className={css.avatarNavigation}>
+                    <div className={css.avatarWrapper}>
+                      <div className={css.avatar}>
+                        {user?.avatarUrl ? (
+                          <Image
+                            width="32"
+                            height="32"
+                            alt="user avatar"
+                            aria-label="user avatar"
+                            src={user?.avatarUrl}
+                            className={css.avatarImage}
+                          ></Image>
+                        ) : (
+                          <svg width="32" height="32" className={css.avatarSvg}>
+                            <use href="/sprite.svg#avatar"></use>
+                          </svg>
+                        )}
+                      </div>
+                      <p className={css.name}>{user?.name}</p>
+                    </div>
+                    <button className={css.logout} onClick={handleLogout}>
+                      <svg width="24" height="24" aria-label="logout user">
+                        <use href="/sprite.svg#logout"></use>
+                      </svg>
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <Link href="/sign-in" className={css.signInBtn}>
+                    Вхід
+                  </Link>
+                  <Link href="/sign-up" className={css.button}>
+                    Реєстрація
+                  </Link>{' '}
+                </>
+              )}
+            </div>
           </div>
-        </div>
+        </nav>
       ) : (
-        <div className={css.authNav}>
-          <ul className={css.signList}>
-            <li>
-              <Link href="/sign-in" className={css.signInBtn}>
-                Вхід
-              </Link>
-            </li>
-            <li>
-              <Link href="/sign-up" className={css.button}>
-                Реєстрація
-              </Link>
-            </li>
-          </ul>
-        </div>
+        ''
       )}
-    </div>
+    </>
   );
 }

@@ -6,17 +6,43 @@
 }
 
 .wrapper {
+  display: none;
+}
+
+.postBtn {
+  display: none;
+}
+
+.tabletNav {
   display: flex;
+  gap: 16px;
   align-items: center;
-  gap: 32px;
 }
 
 .link {
   font-weight: 400;
-  font-size: 18px;
+  font-size: 16px;
   line-height: 1.5;
+  border-radius: 8px;
+  padding: 0 8px;
   color: #000;
   text-decoration: none;
+  transition: all 0.4s ease;
+  border: 1px solid #fff;
+}
+
+.link:hover,
+.link:focus {
+  border: 1px solid #000;
+}
+
+.link:active {
+  border: 1px solid #000;
+  background: #d8d8d8;
+}
+
+.link:disabled {
+  opacity: 0.3;
 }
 
 .avatarImage {
@@ -38,7 +64,7 @@
 
 .list {
   display: flex;
-  gap: 32px;
+  gap: 16px;
   list-style-type: none;
 }
 
@@ -75,7 +101,7 @@
 
 .name {
   font-weight: 400;
-  font-size: 16px;
+  font-size: 12px;
   line-height: 1.5;
   color: #000;
 }
@@ -86,10 +112,32 @@
   border-radius: 8px;
   padding: 4px 10px;
   font-weight: 500;
-  font-size: 18px;
+  font-size: 16px;
   line-height: 1.5;
   color: #000;
   text-decoration: none;
+  transition: all 0.4s ease;
+  width: 100%;
+  text-align: center;
+}
+
+.signInBtn:hover,
+.signInBtn:focus {
+  border: 1px solid rgba(255, 255, 255, 0);
+  background: #9a00ff;
+  color: #fff;
+}
+
+.signInBtn:active {
+  border: 1px solid rgba(255, 255, 255, 0);
+  background: #3d0066;
+  color: #fff;
+}
+
+.signInBtn:disabled {
+  border: 1px solid rgba(255, 255, 255, 0);
+  background: rgba(0, 0, 0, 0.05);
+  opacity: 0.3;
 }
 
 .button {
@@ -98,8 +146,111 @@
   border-radius: 8px;
   padding: 4px 10px;
   font-weight: 500;
-  font-size: 18px;
+  font-size: 16px;
   line-height: 1.5;
   color: #fff;
   text-decoration: none;
+  transition: all 0.4s ease;
+  width: 100%;
+  text-align: center;
+}
+
+.button:hover,
+.button:focus {
+  border: 1px solid #9a00ff;
+  background: #f1deff;
+  color: #000;
+}
+
+.button:active {
+  border: 1px solid #9a00ff;
+  background: #b84cff;
+  color: #000;
+}
+
+.button:disabled {
+  border: 1px solid #9a00ff;
+  background: #9a00ff;
+  opacity: 0.3;
+}
+
+.burger {
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 4px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.burgerNav {
+  position: absolute;
+  height: 100vh;
+  width: 100vw;
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  top: 0;
+  left: 0;
+  padding-top: 22px;
+  z-index: 1000;
+}
+
+.burgerHead {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.burgerList {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 32px;
+  margin-top: 32px;
+}
+
+.burgerAuthNav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+@media (min-width: 1312px) {
+  .burger {
+    display: none;
+  }
+
+  .wrapper {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .link {
+    font-size: 18px;
+  }
+
+  .signInBtn,
+  .button {
+    width: auto;
+    font-size: 18px;
+  }
+
+  .name {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 768px) {
+  .postBtn {
+    display: block;
+  }
 }
