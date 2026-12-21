@@ -1,0 +1,6 @@
+.state {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  padding-block: 64px;
+}
