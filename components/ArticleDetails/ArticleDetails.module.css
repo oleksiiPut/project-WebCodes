@@ -8,6 +8,8 @@
   display: grid;
   align-content: center;
   gap: 16px;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .title {
@@ -17,7 +19,7 @@
 
 .meta {
   display: grid;
-  gap: 8px;
+  gap: 16px;
 }
 
 .image {
