@@ -19,6 +19,7 @@ const validationSchema = Yup.object({
     .max(64, "Максимум 64 символи")
     .required("Вкажіть пошту"),
   password: Yup.string()
+    .min(8, "Мінімум 8 символів")
     .max(128, "Максимум 128 символів")
     .required("Вкажіть пароль"),
 });
