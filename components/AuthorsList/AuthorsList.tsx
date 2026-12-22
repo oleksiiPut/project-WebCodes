@@ -1,4 +1,5 @@
 import AuthorCard from "@/components/AuthorCard/AuthorCard";
+import LoadMoreButton from "@/components/LoadMoreButton/LoadMoreButton";
 import type { User } from "@/types/user";
 import css from "./AuthorsList.module.css";
 
@@ -22,22 +23,17 @@ export default function AuthorsList({
   return (
     <div className={css.wrapper}>
       <ul className={css.list}>
-        {authors.map((author) => (
-          <li key={author._id} className={css.item}>
+        {authors.map((author, index) => (
+          <li key={author._id ?? index} className={css.item}>
             <AuthorCard author={author} />
           </li>
         ))}
       </ul>
 
       {hasMore && onLoadMore && (
-        <button
-          type="button"
-          className={css.loadMore}
-          onClick={onLoadMore}
-          disabled={isLoadingMore}
-        >
-          {isLoadingMore ? "Завантаження..." : "Показати ще"}
-        </button>
+        <div className={css.actions}>
+          <LoadMoreButton onClick={onLoadMore} isLoading={isLoadingMore} />
+        </div>
       )}
     </div>
   );
