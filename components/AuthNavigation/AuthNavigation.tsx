@@ -1,5 +1,6 @@
 'use client';
 
+import toast from 'react-hot-toast';
 import css from './AuthNavigation.module.css';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -19,8 +20,15 @@ export default function AuthNavigation() {
   );
 
   const handleLogout = async () => {
-    await logout();
+    const result = await logout();
+
+    if (!result.ok) {
+      toast.error(result.message || 'Не вдалося вийти з акаунта');
+      return;
+    }
+    
     clearIsAuthenticated();
+    setIsMenuOpen(false);
     router.push('/');
   };
 
@@ -158,19 +166,19 @@ export default function AuthNavigation() {
                 </Link>
               </li>
               <li className={css.item}>
-                <Link href="/Popular" className={css.link}>
+                <Link href="/articles" className={css.link}>
                   Статті
                 </Link>
               </li>
               <li className={css.item}>
-                <Link href="/OurAuthors" className={css.link}>
+                <Link href="/authors" className={css.link}>
                   Щоденці
                 </Link>
               </li>
 
               {isAuthenticated ? (
                 <li className={css.item}>
-                  <Link href="/ProfilePage" className={css.link}>
+                  <Link href="/profile" className={css.link}>
                     Мій Профіль
                   </Link>
                 </li>
