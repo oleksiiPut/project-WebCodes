@@ -1,30 +1,15 @@
 .header {
+  background: #fbf5ff;
+  padding: 22px 0;
+  position: relative;
+}
+
+.logo {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 12px 24px;
-  border-bottom: 1px solid #e2e8f0;
-  background-color: #ffffff;
 }
 
 .navigation {
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: 16px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.navigationItem {
-  display: flex;
-  align-items: center;
-}
-
-.navigationLink {
-  color: #0f172a;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 500;
 }

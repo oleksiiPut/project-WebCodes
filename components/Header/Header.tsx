@@ -1,29 +1,21 @@
-"use client";
-
-import Link from "next/link";
-import { Logo } from "../Logo/Logo";
-import { AuthNavigation } from "@/components/AuthNavigation/AuthNavigation";
-import css from "./Header.module.css";
+import Link from 'next/link';
+import css from './Header.module.css';
+import AuthNavigation from '../AuthNavigation/AuthNavigation';
 
 export default function Header() {
   return (
     <header className={css.header}>
-      <Logo />
-      <nav aria-label="Main Navigation">
-        <ul className={css.navigation}>
-          <li className={css.navigationItem}>
-            <Link href="/" className={css.navigationLink}>
-              Головна
-            </Link>
-          </li>
-          <li className={css.navigationItem}>
-            <Link href="/articles" className={css.navigationLink}>
-              Статті
-            </Link>
-          </li>
+      <div className="container">
+        <nav className={css.navigation}>
+          <Link href="/" className={css.logo}>
+            <svg width="126" height="36">
+              <use href="/sprite.svg#logo"></use>
+            </svg>
+          </Link>
+
           <AuthNavigation />
-        </ul>
-      </nav>
+        </nav>
+      </div>
     </header>
   );
 }
