@@ -28,7 +28,7 @@
   color: #000;
   text-decoration: none;
   transition: all 0.4s ease;
-  border: 1px solid #fff;
+  border: 1px solid #fbf5ff;
 }
 
 .link:hover,
@@ -189,7 +189,7 @@
   position: absolute;
   height: 100vh;
   width: 100vw;
-  background-color: white;
+  background: #fbf5ff;
   display: flex;
   flex-direction: column;
   align-items: center;

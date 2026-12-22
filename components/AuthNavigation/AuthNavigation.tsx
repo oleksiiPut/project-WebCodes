@@ -43,14 +43,12 @@ export default function AuthNavigation() {
               Щоденці
             </Link>
           </li>
-          {isAuthenticated ? (
+          {isAuthenticated && (
             <li className={css.item}>
               <Link href="/ProfilePage" className={css.link}>
                 Мій Профіль
               </Link>
             </li>
-          ) : (
-            ''
           )}
         </ul>
 
@@ -105,14 +103,12 @@ export default function AuthNavigation() {
       </div>
 
       <div className={css.tabletNav}>
-        {isAuthenticated ? (
+        {isAuthenticated && (
           <div className={css.postBtn}>
             <Link href="/new-article" className={css.button}>
               Опублікувати статтю
             </Link>
           </div>
-        ) : (
-          ''
         )}
         <button
           className={css.burger}
@@ -128,7 +124,7 @@ export default function AuthNavigation() {
         </button>
       </div>
 
-      {isMenuOpen ? (
+      {isMenuOpen && (
         <nav className={css.burgerNav} id="mobile-navigation">
           <div className="container">
             <div className={css.burgerHead}>
@@ -168,14 +164,12 @@ export default function AuthNavigation() {
                 </Link>
               </li>
 
-              {isAuthenticated ? (
+              {isAuthenticated && (
                 <li className={css.item}>
                   <Link href="/ProfilePage" className={css.link}>
                     Мій Профіль
                   </Link>
                 </li>
-              ) : (
-                ''
               )}
             </ul>
             <div className={css.burgerAuthNav}>
@@ -225,8 +219,6 @@ export default function AuthNavigation() {
             </div>
           </div>
         </nav>
-      ) : (
-        ''
       )}
     </div>
   );
