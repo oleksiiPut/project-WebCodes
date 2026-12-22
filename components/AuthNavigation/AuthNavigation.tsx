@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useAuthStore } from '@/lib/store/authStore';
 import { logout } from '@/lib/api/clientApi';
 import Image from 'next/image';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import ConfirmModal from '@/components/ConfirmModal/ConfirmModal';
 
 export default function AuthNavigation() {
@@ -21,6 +21,20 @@ const [logoutError, setLogoutError] = useState<string | null>(null);
   const clearIsAuthenticated = useAuthStore(
     (state) => state.clearIsAuthenticated
   );
+
+  const closeMenu = () => setIsMenuOpen(false);
+
+  useEffect(() => {
+    if (!isMenuOpen) return;
+
+    const desktop = window.matchMedia('(min-width: 1312px)');
+    const handleResize = () => {
+      if (desktop.matches) setIsMenuOpen(false);
+    };
+
+    desktop.addEventListener('change', handleResize);
+    return () => desktop.removeEventListener('change', handleResize);
+  }, [isMenuOpen]);
 
   const handleOpenLogoutModal = () => {
   setLogoutError(null);
@@ -172,7 +186,7 @@ const handleLogout = async () => {
         <nav className={css.burgerNav} id="mobile-navigation">
           <div className="container">
             <div className={css.burgerHead}>
-              <Link href="/" className={css.logo}>
+              <Link href="/" className={css.logo} onClick={closeMenu}>
                 <svg width="126" height="36">
                   <use href="/sprite.svg#logo"></use>
                 </svg>
@@ -180,7 +194,7 @@ const handleLogout = async () => {
 
               <button
                 className={css.burger}
-                onClick={() => setIsMenuOpen(false)}
+                onClick={closeMenu}
                 type="button"
                 aria-label="Закрити меню"
                 aria-expanded={isMenuOpen}
@@ -193,24 +207,24 @@ const handleLogout = async () => {
             </div>
             <ul className={css.burgerList}>
               <li className={css.item}>
-                <Link href="/" className={css.link}>
+                <Link href="/" className={css.link} onClick={closeMenu}>
                   Головна
                 </Link>
               </li>
               <li className={css.item}>
-                <Link href="/articles" className={css.link}>
+                <Link href="/articles" className={css.link} onClick={closeMenu}>
                   Статті
                 </Link>
               </li>
               <li className={css.item}>
-                <Link href="/authors" className={css.link}>
+                <Link href="/authors" className={css.link} onClick={closeMenu}>
                   Щоденці
                 </Link>
               </li>
 
               {isAuthenticated && (
                 <li className={css.item}>
-                  <Link href="/profile" className={css.link}>
+                  <Link href="/profile" className={css.link} onClick={closeMenu}>
                     Мій Профіль
                   </Link>
                 </li>
@@ -219,7 +233,7 @@ const handleLogout = async () => {
             <div className={css.burgerAuthNav}>
               {isAuthenticated ? (
                 <>
-                  <Link href="/new-article" className={css.button}>
+                  <Link href="/new-article" className={css.button} onClick={closeMenu}>
                     Опублікувати статтю
                   </Link>
 
@@ -252,10 +266,10 @@ const handleLogout = async () => {
                 </>
               ) : (
                 <>
-                  <Link href="/auth/login" className={css.signInBtn}>
+                  <Link href="/auth/login" className={css.signInBtn} onClick={closeMenu}>
                     Вхід
                   </Link>
-                  <Link href="/auth/register" className={css.button}>
+                  <Link href="/auth/register" className={css.button} onClick={closeMenu}>
                     Реєстрація
                   </Link>{' '}
                 </>
