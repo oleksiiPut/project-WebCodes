@@ -1,8 +1,8 @@
-import axios, { AxiosError, type InternalAxiosRequestConfig } from "axios";
-import type { LoginRequest, RegisterRequest, User } from "@/types/user";
-import type { ArticlesResponse } from "@/types/article";
-import { useAuthStore } from "@/lib/store/authStore";
-import { refreshSession } from "./authApi";
+import axios, { AxiosError, type InternalAxiosRequestConfig } from 'axios';
+import type { LoginRequest, RegisterRequest, User } from '@/types/user';
+import type { ArticlesResponse } from '@/types/article';
+import { useAuthStore } from '@/lib/store/authStore';
+import { refreshSession } from './authApi';
 
 export {
   refreshSession,
@@ -10,13 +10,13 @@ export {
   type RefreshSessionResult,
   type LogoutResult,
   type SessionExpiredReason,
-  type RefreshOptions,
-} from "./authApi";
+  type RefreshOptions
+} from './authApi';
 
 const client = axios.create({
-  baseURL: "/api",
+  baseURL: '/api',
   withCredentials: true,
-  timeout: 15000,
+  timeout: 15000
 });
 
 type RetryConfig = InternalAxiosRequestConfig & { _retry?: boolean };
@@ -28,12 +28,12 @@ function clearIsAuthenticated(): void {
     setUser?: (user: User | null) => void;
   };
 
-  if (typeof state.clearIsAuthenticated === "function") {
+  if (typeof state.clearIsAuthenticated === 'function') {
     state.clearIsAuthenticated();
     return;
   }
 
-  if (typeof state.clearAuth === "function") {
+  if (typeof state.clearAuth === 'function') {
     state.clearAuth();
     return;
   }
@@ -45,12 +45,12 @@ client.interceptors.response.use(
   (response) => response,
   async (error: AxiosError) => {
     const original = error.config as RetryConfig | undefined;
-    const url = original?.url ?? "";
+    const url = original?.url ?? '';
     const isAuthEndpoint =
-      url.includes("/auth/session") ||
-      url.includes("/auth/logout") ||
-      url.includes("/auth/login") ||
-      url.includes("/auth/register");
+      url.includes('/auth/session') ||
+      url.includes('/auth/logout') ||
+      url.includes('/auth/login') ||
+      url.includes('/auth/register');
 
     if (error.response?.status === 401) {
       if (!original || isAuthEndpoint) {
@@ -81,27 +81,27 @@ client.interceptors.response.use(
     }
 
     return Promise.reject(error);
-  },
+  }
 );
 
 export async function getMe(signal?: AbortSignal) {
-  const { data } = await client.get<User>("/auth/me", { signal });
+  const { data } = await client.get<User>('/auth/me', { signal });
   return data;
 }
 
 export async function register(payload: RegisterRequest) {
-  const { data } = await client.post<User>("/auth/register", payload);
+  const { data } = await client.post<User>('/auth/register', payload);
   return data;
 }
 
 export async function login(payload: LoginRequest) {
-  const { data } = await client.post<User>("/auth/login", payload);
+  const { data } = await client.post<User>('/auth/login', payload);
   return data;
 }
 
 export async function getSavedArticles(page = 1, perPage = 6) {
-  const { data } = await client.get<ArticlesResponse>("/users/me/saved", {
-    params: { page, perPage },
+  const { data } = await client.get<ArticlesResponse>('/users/me/saved', {
+    params: { page, perPage }
   });
   return data;
 }
