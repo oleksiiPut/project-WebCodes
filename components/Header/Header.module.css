@@ -1,0 +1,15 @@
+.header {
+  background: #fbf5ff;
+  padding: 22px 0;
+  position: relative;
+}
+
+.logo {
+  display: flex;
+}
+
+.navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
