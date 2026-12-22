@@ -68,22 +68,27 @@ export default function Popular({
   const articles = data?.articles ?? [];
 
   return (
-    <section className={`surface`}>
+    <section className={`surface section-large`}>
       <div className={`container`}>
         <div className={styles.content}>
           <h2 className={styles.title}>{title}</h2>
           {isLoading && <Loader />}
           {!isLoading && articles.length > 0 && (
-          <ul className={`list ${styles.list}`}>
+          <ul className={styles.grid} role="list">
             {articles.map((article) => (
-              <li key={article._id}>
+              <li className={styles.item} key={article._id}>
                 <ArticlesCard article={article} />
               </li>
             ))}
           </ul>
           )}
 
-          <ActionButton text="Переглянути всі" href="/articles" />
+          <ActionButton
+            text="Переглянути всі"
+            href={`/articles`}
+            variant="primary"
+            className={styles.actionButton}
+          />
         </div>
       </div>
     </section>

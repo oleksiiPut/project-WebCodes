@@ -11,17 +11,41 @@ interface ArticlesCardProps {
 
 export default function ArticlesCard({ article }: ArticlesCardProps) {
   return (
-    <article className={styles.content}>
-      <Image src={article.img} alt={article.title} width={384} height={240} />
-      <p>{article.category.name}</p>
-      <h3 className={styles.title}>{article.title}</h3>
-      <p>{article.ownerId.name}</p>
-      <div>
-        <span>{article.date}</span>
-        <span>{article.rate}</span>
+    <article className={styles.card}>
+      <Image
+        className={styles.image}
+        src={article.img}
+        alt={article.title}
+        width={384}
+        height={240}
+      />
+      <div className={styles.content}>
+        <p className={styles.category}>{article.category.name}</p>
+        <h3 className={styles.title}>{article.title}</h3>
+        <p className={styles.author}>{article.ownerId.name}</p>
+        <div className={styles.meta}>
+          <span className={styles.date}>{article.date}</span>
+          <span className={styles.rating}>
+            {article.rate}
+            <svg className={styles.saveIcon} width={16} height={16} aria-hidden="true">
+              <use href="/images/sprite.svg#icon-bookmark" />
+            </svg>
+          </span>
+        </div>
+        <div className={styles.actions}>
+          <ActionButton
+            text="Переглянути статтю"
+            href={`/articles/${article._id}`}
+            variant="secondary"
+            className={styles.actionButton}
+          />
+          <button className={styles.saveButton} type="button">
+            <svg className={styles.saveIcon} width={24} height={24} aria-hidden="true">
+              <use href="/images/sprite.svg#icon-bookmark" />
+            </svg>
+          </button>
+        </div>
       </div>
-      <ActionButton text="Переглянути статтю" href={`/articles/${article._id}`} />
-      <button type="button"></button>
     </article>
   );
 }

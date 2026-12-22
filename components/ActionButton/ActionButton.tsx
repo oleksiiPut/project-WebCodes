@@ -1,16 +1,22 @@
 import Link from "next/link";
-import styles from "./ActionButton.module.css";
+// import styles from "./ActionButton.module.css";
 
-interface ActionButtonProps {
+type ActionButtonProps = {
   text: string;
-  href: string;  
+  href: string;
+  variant?: "primary" | "secondary";
+  className?: string;  
 }
 
-export default function ActionButton({text, href}: ActionButtonProps) {
+export default function ActionButton({ 
+  text,
+  href,
+  variant = "secondary",
+  className = "",
+}: ActionButtonProps) {
   return (
-    <Link href={href} 
-      className={`button-primary ${styles.link}`}>
-        {text}
-    </Link> 
-  )  
+    <Link href={href} className={`button-${variant} ${className}`.trim()}>
+      {text}
+    </Link>
+  );
 }
