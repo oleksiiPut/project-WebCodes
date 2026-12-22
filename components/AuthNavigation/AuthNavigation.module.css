@@ -1,0 +1,41 @@
+.navigationItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.navigationLink {
+  color: #0f172a;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.registerLink {
+  padding: 8px 16px;
+  border-radius: 8px;
+  background-color: #7c3aed;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.registerLink:hover {
+  background-color: #6d28d9;
+}
+
+.logoutButton {
+  padding: 8px 16px;
+  border: 1px solid #d8b4fe;
+  border-radius: 8px;
+  background-color: #f3e8ff;
+  color: #4c1d95;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.logoutButton:hover {
+  background-color: #e9d5ff;
+}
