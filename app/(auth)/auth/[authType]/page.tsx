@@ -1,4 +1,6 @@
 import { notFound } from "next/navigation";
+import RegistrationForm from "@/components/RegistrationForm/RegistrationForm";
+import LoginForm from "@/components/LoginForm/LoginForm";
 
 export const dynamicParams = false;
 
@@ -19,6 +21,7 @@ export default async function AuthPage({
         <h1 className="display-xl">
           {authType === "login" ? "Вхід" : "Реєстрація"}
         </h1>
+        {authType === "register" ? <RegistrationForm /> : <LoginForm />}
       </div>
     </div>
   );
