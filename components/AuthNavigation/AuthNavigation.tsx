@@ -34,18 +34,18 @@ export default function AuthNavigation() {
             </Link>
           </li>
           <li className={css.item}>
-            <Link href="/Popular" className={css.link}>
+            <Link href="/articles" className={css.link}>
               Статті
             </Link>
           </li>
           <li className={css.item}>
-            <Link href="/OurAuthors" className={css.link}>
+            <Link href="/authors" className={css.link}>
               Щоденці
             </Link>
           </li>
           {isAuthenticated ? (
             <li className={css.item}>
-              <Link href="/ProfilePage" className={css.link}>
+              <Link href="/profile" className={css.link}>
                 Мій Профіль
               </Link>
             </li>
