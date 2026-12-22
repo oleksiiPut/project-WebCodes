@@ -185,18 +185,34 @@
   background: rgba(0, 0, 0, 0.05);
 }
 
+html:has(.burgerNav) {
+  overflow: hidden;
+}
+
 .burgerNav {
-  position: absolute;
-  height: 100vh;
-  width: 100vw;
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background: #fbf5ff;
   display: flex;
   flex-direction: column;
   align-items: center;
-  top: 0;
-  left: 0;
-  padding-top: 22px;
-  z-index: 1000;
+  padding: 22px 0;
+  z-index: 999;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .burgerNav {
+    animation: openMenu 180ms ease-out;
+  }
+}
+
+@keyframes openMenu {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
 }
 
 .burgerHead {
@@ -224,7 +240,7 @@
 }
 
 @media (min-width: 1312px) {
-  .burger {
+  .tabletNav {
     display: none;
   }
 
