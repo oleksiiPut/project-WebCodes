@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { ArticleDetailsData } from "@/types/articleDetails";
+import SaveArticleAction from "./SaveArticleAction";
 import styles from "./ArticleDetails.module.css";
 
 export default function ArticleDetails({ article }: { article: ArticleDetailsData }) {
@@ -51,9 +52,7 @@ export default function ArticleDetails({ article }: { article: ArticleDetailsDat
           <aside className={styles.save}>
             <h2>Збережіть собі статтю</h2>
             <p>Вона буде доступна у вашому профілі у розділі «Збережене».</p>
-            <button type="button" className="button-primary" disabled>
-              Зберегти
-            </button>
+            <SaveArticleAction />
           </aside>
         </div>
       </article>
