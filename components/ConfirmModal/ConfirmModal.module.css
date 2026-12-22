@@ -1,0 +1,94 @@
+.closeButton {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 4px;
+  border: none;
+  background-color: transparent;
+  color: #000;
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  .closeButton {
+    top: 32px;
+    right: 32px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .closeButton {
+    top: 24px;
+    right: 24px;
+  }
+}
+
+.title {
+  margin: 0 0 8px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.description {
+  margin: 0 0 24px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #475569;
+}
+
+.error {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background-color: #fef2f2;
+  color: #b91c1c;
+  font-size: 13px;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.cancelButton,
+.confirmButton {
+  min-width: 120px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cancelButton {
+  border: 1px solid #d8b4fe;
+  background-color: #f3e8ff;
+  color: #4c1d95;
+}
+
+.cancelButton:hover:not(:disabled) {
+  background-color: #e9d5ff;
+}
+
+.confirmButton {
+  border: none;
+  background-color: #7c3aed;
+  color: #ffffff;
+}
+
+.confirmButton:hover:not(:disabled) {
+  background-color: #6d28d9;
+}
+
+.cancelButton:disabled,
+.confirmButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
