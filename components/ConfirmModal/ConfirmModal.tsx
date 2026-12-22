@@ -1,5 +1,6 @@
 "use client";
 
+import Loader from "@/components/Loader/Loader";
 import Modal from "@/components/Modal/Modal";
 import css from "./ConfirmModal.module.css";
 
@@ -54,24 +55,26 @@ export default function ConfirmModal({
         </p>
       ) : null}
 
-      <div className={css.actions}>
-        <button
-          type="button"
-          className={css.cancelButton}
-          onClick={handleClose}
-          disabled={isLoading}
-        >
-          {cancelText}
-        </button>
-        <button
-          type="button"
-          className={css.confirmButton}
-          onClick={onConfirm}
-          disabled={isLoading}
-        >
-          {isLoading ? "Зачекайте..." : confirmText}
-        </button>
-      </div>
+      {isLoading ? (
+        <Loader />
+      ) : (
+        <div className={css.actions}>
+          <button
+            type="button"
+            className={css.cancelButton}
+            onClick={handleClose}
+          >
+            {cancelText}
+          </button>
+          <button
+            type="button"
+            className={css.confirmButton}
+            onClick={onConfirm}
+          >
+            {confirmText}
+          </button>
+        </div>
+      )}
     </Modal>
   );
 }
