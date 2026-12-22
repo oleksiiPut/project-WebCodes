@@ -16,9 +16,7 @@ export interface LogoutResult {
   message?: string;
 }
 
-export interface RefreshOptions {
-  force?: boolean;
-}
+export type RefreshOptions = Record<string, never>;
 
 interface SessionPayload {
   authenticated?: boolean;
@@ -91,13 +89,7 @@ async function executeRefreshSession(): Promise<RefreshSessionResult> {
   }
 }
 
-export function refreshSession(
-  options: RefreshOptions = {},
-): Promise<RefreshSessionResult> {
-  if (options.force) {
-    inflightRefresh = null;
-  }
-
+export function refreshSession(): Promise<RefreshSessionResult> {
   if (!inflightRefresh) {
     inflightRefresh = executeRefreshSession().finally(() => {
       inflightRefresh = null;
@@ -108,6 +100,14 @@ export function refreshSession(
 }
 
 export async function logout(): Promise<LogoutResult> {
+  if (inflightRefresh) {
+    try {
+      await inflightRefresh;
+    } catch {
+      // Ігноруємо помилку активного refresh, щоб завершити logout
+    }
+  }
+
   try {
     const res = await fetch("/api/auth/logout", {
       method: "POST",
@@ -130,15 +130,15 @@ export async function logout(): Promise<LogoutResult> {
     return {
       ok: false,
       status: res.status,
-      fallbackCleared: true,
-      message: payload?.message ?? "Сесію завершено локально",
+      fallbackCleared: false,
+      message: payload?.message ?? "Не вдалося завершити сесію на сервері",
     };
   } catch {
     return {
       ok: false,
       status: 0,
-      fallbackCleared: true,
-      message: "Помилка мережі; локальну сесію очищено",
+      fallbackCleared: false,
+      message: "Помилка мережі під час виходу",
     };
   }
 }

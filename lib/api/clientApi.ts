@@ -1,6 +1,7 @@
 import axios, { AxiosError, type InternalAxiosRequestConfig } from "axios";
 import type { RegisterRequest, User } from "@/types/user";
 import type { ArticlesResponse } from "@/types/article";
+import { useAuthStore } from "@/lib/store/authStore";
 import { refreshSession } from "./authApi";
 
 export {
@@ -20,25 +21,63 @@ const client = axios.create({
 
 type RetryConfig = InternalAxiosRequestConfig & { _retry?: boolean };
 
+function clearIsAuthenticated(): void {
+  const state = useAuthStore.getState() as {
+    clearIsAuthenticated?: () => void;
+    clearAuth?: () => void;
+    setUser?: (user: User | null) => void;
+  };
+
+  if (typeof state.clearIsAuthenticated === "function") {
+    state.clearIsAuthenticated();
+    return;
+  }
+
+  if (typeof state.clearAuth === "function") {
+    state.clearAuth();
+    return;
+  }
+
+  state.setUser?.(null);
+}
+
 client.interceptors.response.use(
   (response) => response,
   async (error: AxiosError) => {
     const original = error.config as RetryConfig | undefined;
     const url = original?.url ?? "";
     const isAuthEndpoint =
-      url.includes("/auth/session") || url.includes("/auth/logout");
+      url.includes("/auth/session") ||
+      url.includes("/auth/logout") ||
+      url.includes("/auth/login") ||
+      url.includes("/auth/register");
 
-    if (
-      error.response?.status === 401 &&
-      original &&
-      !original._retry &&
-      !isAuthEndpoint
-    ) {
+    if (error.response?.status === 401) {
+      if (!original || isAuthEndpoint) {
+        return Promise.reject(error);
+      }
+
+      if (original._retry) {
+        clearIsAuthenticated();
+        return Promise.reject(error);
+      }
+
       original._retry = true;
       const session = await refreshSession();
+
       if (session.authenticated) {
-        return client(original);
+        try {
+          return await client(original);
+        } catch (retryError) {
+          const retryAxiosError = retryError as AxiosError;
+          if (retryAxiosError.response?.status === 401) {
+            clearIsAuthenticated();
+          }
+          return Promise.reject(retryError);
+        }
       }
+
+      clearIsAuthenticated();
     }
 
     return Promise.reject(error);
