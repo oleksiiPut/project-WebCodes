@@ -21,7 +21,7 @@ export default function AuthNavigation() {
   const handleLogout = async () => {
     await logout();
     clearIsAuthenticated();
-    router.push('/HomePage');
+    router.push('/');
   };
 
   return (
@@ -29,7 +29,7 @@ export default function AuthNavigation() {
       <div className={css.wrapper}>
         <ul className={css.list}>
           <li className={css.item}>
-            <Link href="/HomePage" className={css.link}>
+            <Link href="/" className={css.link}>
               Головна
             </Link>
           </li>
@@ -132,7 +132,7 @@ export default function AuthNavigation() {
         <nav className={css.burgerNav} id="mobile-navigation">
           <div className="container">
             <div className={css.burgerHead}>
-              <Link href="/HomePage" className={css.logo}>
+              <Link href="/" className={css.logo}>
                 <svg width="126" height="36">
                   <use href="/sprite.svg#logo"></use>
                 </svg>
@@ -153,7 +153,7 @@ export default function AuthNavigation() {
             </div>
             <ul className={css.burgerList}>
               <li className={css.item}>
-                <Link href="/HomePage" className={css.link}>
+                <Link href="/" className={css.link}>
                   Головна
                 </Link>
               </li>
