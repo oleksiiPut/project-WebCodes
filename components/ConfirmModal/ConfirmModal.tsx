@@ -34,6 +34,17 @@ export default function ConfirmModal({
 
   return (
     <Modal isOpen={isOpen} onClose={handleClose}>
+      <button
+  type="button"
+  className={css.closeButton}
+  onClick={handleClose}
+  disabled={isLoading}
+  aria-label="Закрити вікно"
+>
+  <svg width="24" height="24">
+    <use href="/sprite.svg#X" />
+  </svg>
+</button>
       <h2 className={css.title}>{title}</h2>
       {description ? <p className={css.description}>{description}</p> : null}
 
