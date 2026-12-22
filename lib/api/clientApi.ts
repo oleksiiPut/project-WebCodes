@@ -1,5 +1,5 @@
 import axios, { AxiosError, type InternalAxiosRequestConfig } from "axios";
-import type { RegisterRequest, User } from "@/types/user";
+import type { LoginRequest, RegisterRequest, User } from "@/types/user";
 import type { ArticlesResponse } from "@/types/article";
 import { useAuthStore } from "@/lib/store/authStore";
 import { refreshSession } from "./authApi";
@@ -91,6 +91,11 @@ export async function getMe(signal?: AbortSignal) {
 
 export async function register(payload: RegisterRequest) {
   const { data } = await client.post<User>("/auth/register", payload);
+  return data;
+}
+
+export async function login(payload: LoginRequest) {
+  const { data } = await client.post<User>("/auth/login", payload);
   return data;
 }
 
