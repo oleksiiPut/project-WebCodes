@@ -18,3 +18,4 @@ export interface UsersResponse {
   totalPages: number;
   users: User[];
 }
+export type LoginRequest = Pick<RegisterRequest, "email" | "password">;
