@@ -25,27 +25,27 @@ export default function AuthNavigation() {
   };
 
   return (
-    <>
+    <div>
       <div className={css.wrapper}>
         <ul className={css.list}>
           <li className={css.item}>
-            <Link href="/" className={css.link}>
+            <Link href="/HomePage" className={css.link}>
               Головна
             </Link>
           </li>
           <li className={css.item}>
-            <Link href="/" className={css.link}>
+            <Link href="/Popular" className={css.link}>
               Статті
             </Link>
           </li>
           <li className={css.item}>
-            <Link href="/" className={css.link}>
+            <Link href="/OurAuthors" className={css.link}>
               Щоденці
             </Link>
           </li>
           {isAuthenticated ? (
             <li className={css.item}>
-              <Link href="/profile" className={css.link}>
+              <Link href="/ProfilePage" className={css.link}>
                 Мій Профіль
               </Link>
             </li>
@@ -56,7 +56,7 @@ export default function AuthNavigation() {
 
         {isAuthenticated ? (
           <div className={css.authNav}>
-            <Link href="/" className={css.button}>
+            <Link href="/new-article" className={css.button}>
               Опублікувати статтю
             </Link>
             <div className={css.avatarNavigation}>
@@ -90,12 +90,12 @@ export default function AuthNavigation() {
           <div className={css.authNav}>
             <ul className={css.signList}>
               <li>
-                <Link href="/sign-in" className={css.signInBtn}>
+                <Link href="/auth/login" className={css.signInBtn}>
                   Вхід
                 </Link>
               </li>
               <li>
-                <Link href="/sign-up" className={css.button}>
+                <Link href="/auth/register" className={css.button}>
                   Реєстрація
                 </Link>
               </li>
@@ -107,7 +107,7 @@ export default function AuthNavigation() {
       <div className={css.tabletNav}>
         {isAuthenticated ? (
           <div className={css.postBtn}>
-            <Link href="/" className={css.button}>
+            <Link href="/new-article" className={css.button}>
               Опублікувати статтю
             </Link>
           </div>
@@ -133,7 +133,7 @@ export default function AuthNavigation() {
           <div className="container">
             <div className={css.burgerHead}>
               <Link href="/HomePage" className={css.logo}>
-                <svg width="160" height="35">
+                <svg width="126" height="36">
                   <use href="/sprite.svg#logo"></use>
                 </svg>
               </Link>
@@ -153,24 +153,24 @@ export default function AuthNavigation() {
             </div>
             <ul className={css.burgerList}>
               <li className={css.item}>
-                <Link href="/" className={css.link}>
+                <Link href="/HomePage" className={css.link}>
                   Головна
                 </Link>
               </li>
               <li className={css.item}>
-                <Link href="/" className={css.link}>
+                <Link href="/Popular" className={css.link}>
                   Статті
                 </Link>
               </li>
               <li className={css.item}>
-                <Link href="/" className={css.link}>
+                <Link href="/OurAuthors" className={css.link}>
                   Щоденці
                 </Link>
               </li>
 
               {isAuthenticated ? (
                 <li className={css.item}>
-                  <Link href="/profile" className={css.link}>
+                  <Link href="/ProfilePage" className={css.link}>
                     Мій Профіль
                   </Link>
                 </li>
@@ -181,7 +181,7 @@ export default function AuthNavigation() {
             <div className={css.burgerAuthNav}>
               {isAuthenticated ? (
                 <>
-                  <Link href="/" className={css.button}>
+                  <Link href="/new-article" className={css.button}>
                     Опублікувати статтю
                   </Link>
 
@@ -214,10 +214,10 @@ export default function AuthNavigation() {
                 </>
               ) : (
                 <>
-                  <Link href="/sign-in" className={css.signInBtn}>
+                  <Link href="/auth/login" className={css.signInBtn}>
                     Вхід
                   </Link>
-                  <Link href="/sign-up" className={css.button}>
+                  <Link href="/auth/register" className={css.button}>
                     Реєстрація
                   </Link>{' '}
                 </>
@@ -228,6 +228,6 @@ export default function AuthNavigation() {
       ) : (
         ''
       )}
-    </>
+    </div>
   );
 }
