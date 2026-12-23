@@ -1,0 +1,15 @@
+.wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+.loadMoreBtn {
+    font-size: 16px;
+}
+
+@media (min-width: 1440px) {
+    .loadMoreBtn {
+        font-size: 18px;
+    }
+}

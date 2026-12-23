@@ -1,6 +1,7 @@
 import axios from "axios";
 import type { RegisterRequest, User } from "@/types/user";
-import type { ArticlesResponse } from "@/types/article";
+import type { ArticlesResponse, GetArticlesParams } from "@/types/article";
+import { Category } from '@/types/category';
 const client = axios.create({
   baseURL: "/api",
   withCredentials: true,
@@ -23,3 +24,20 @@ export async function getSavedArticles(page = 1, perPage = 6) {
   });
   return data;
 }
+  //#7
+  export const getCategories = async (signal?: AbortSignal): Promise<Category[]> => {
+  const { data } = await client.get<Category[]>('/categories', { signal });
+  return data;
+};
+
+export const getArticles = async (
+  params: GetArticlesParams,
+  signal?: AbortSignal
+): Promise<ArticlesResponse> => {
+  const { data } = await client.get<ArticlesResponse>('/articles', {
+    params,
+    signal,
+  });
+  return data;
+};
+  //#7

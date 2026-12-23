@@ -3,6 +3,10 @@ export interface User {
   name: string;
   email?: string;
   avatarUrl?: string;
+  //#7
+  articlesAmount?: number;
+  savedArticles?: string[];
+  //#7
 }
 
 export interface RegisterRequest {
