@@ -189,3 +189,14 @@ export async function getArticleById(
     );
   }
 }
+
+export async function getPopularArticles(perPage = 3) {
+  const { data } = await client.get<ArticlesResponse>("/articles", {
+    params: {
+      page: 1,
+      perPage,
+      type: "popular",
+    },
+  });
+  return data;
+}
