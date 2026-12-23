@@ -68,10 +68,10 @@ export default function ArticlePage({ articleId }: { articleId: string }) {
       <>
         <ArticleDetails article={state.article} />
         <Popular
-          title="Популярні статті"
+          title="Популярні історії"
           desktopPerPage={3}
           tabletPerPage={4}
-          mobilePerPage={4}
+          mobilePerPage={3}
         />
       </>
     );
