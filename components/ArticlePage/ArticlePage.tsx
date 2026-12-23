@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import ArticleDetails from "@/components/ArticleDetails/ArticleDetails";
 import Loader from "@/components/Loader/Loader";
+import Popular from "@/components/Popular/Popular";
 import {
   ArticleApiError,
   getArticleById,
@@ -63,7 +64,17 @@ export default function ArticlePage({ articleId }: { articleId: string }) {
   }
 
   if (state.status === "success") {
-    return <ArticleDetails article={state.article} />;
+    return (
+      <>
+        <ArticleDetails article={state.article} />
+        <Popular
+          title="Популярні статті"
+          desktopPerPage={3}
+          tabletPerPage={4}
+          mobilePerPage={4}
+        />
+      </>
+    );
   }
 
   if (state.status === "not-found") {
