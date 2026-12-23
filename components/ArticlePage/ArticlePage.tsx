@@ -70,7 +70,7 @@ export default function ArticlePage({ articleId }: { articleId: string }) {
         <Popular
           title="Популярні історії"
           desktopPerPage={3}
-          tabletPerPage={4}
+          tabletPerPage={2}
           mobilePerPage={3}
         />
       </>
