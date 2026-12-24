@@ -1,7 +1,8 @@
 //export default function ArticlesPage() {
 //return <h1>Статті </h1>;
-  //}
-  import type { Metadata } from 'next';
+//}
+  
+import type { Metadata } from 'next';
 import PageTitle from '@/components/PageTitle/PageTitle';
 import HabbitsArticles from '@/components/HabbitsArticles/HabbitsArticles';
 import css from './page.module.css';
@@ -12,13 +13,18 @@ export const metadata: Metadata = {
 };
 
 export default function ArticlesPage() {
+
   return (
     <section className={css.section}>
       <div className="container">
         <PageTitle>Статті</PageTitle>
         <HabbitsArticles showFilters={true} />
-        {/*type="popular" perPage={6} */}
       </div>
     </section>
   );
 }
+/*
+showFilters={false}
+fetchArticles={({ page, perPage }) =>getArticles(page, perPage)} 
+*/
+
