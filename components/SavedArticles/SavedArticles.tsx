@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import Loader from "@/components/Loader/Loader";
+import ArticlesCard from "@/components/ArticlesCard/ArticlesCard";
 import { useQuery, keepPreviousData } from "@tanstack/react-query";
 import { getSavedArticles } from "@/lib/api/clientApi";
 import MessageNoStories from "@/components/MessageNoStories/MessageNoStories";
@@ -18,7 +19,7 @@ export default function SavedArticles() {
   });
 
   if (isLoading) {
-    return <p role="status">Завантаження...</p>;
+    return <Loader />;
   }
 
   if (isError) {
@@ -39,11 +40,10 @@ export default function SavedArticles() {
 
   return (
     <div className={css.wrapper}>
-      {/* Тимчасовий список, замінити на картки статей з таски №8 */}
       <ul className={css.list}>
         {data.articles.map((article) => (
-          <li key={article._id}>
-            <Link href={`/articles/${article._id}`}>{article.title}</Link>
+          <li className={css.item} key={article._id}>
+            <ArticlesCard article={article} />
           </li>
         ))}
       </ul>
