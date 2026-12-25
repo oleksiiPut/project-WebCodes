@@ -1,3 +1,5 @@
+//виклик <HabbitsArticles  source="articles" /> ('articles','home','saved','author','my','history')
+
 'use client';
 
 import { useEffect, useState } from 'react';
