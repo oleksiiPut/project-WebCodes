@@ -92,7 +92,7 @@ export default function RegistrationForm() {
                 name="name"
                 component="p"
                 id="name-error"
-                className="field-error"
+                className={`field-error ${css.error}`}
               />
             </div>
 
@@ -114,7 +114,7 @@ export default function RegistrationForm() {
                 name="email"
                 component="p"
                 id="email-error"
-                className="field-error"
+                className={`field-error ${css.error}`}
               />
             </div>
 
@@ -136,7 +136,7 @@ export default function RegistrationForm() {
                 name="password"
                 component="p"
                 id="password-error"
-                className="field-error"
+                className={`field-error ${css.error}`}
               />
             </div>
 

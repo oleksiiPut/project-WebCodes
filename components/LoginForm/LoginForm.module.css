@@ -5,7 +5,15 @@
   margin-top: 32px;
 }
 
+.error {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  margin: 0;
+}
+
 .group {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 8px;
