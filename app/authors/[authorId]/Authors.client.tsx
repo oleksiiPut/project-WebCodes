@@ -1,8 +1,8 @@
 'use client';
 import css from './Authors.module.css';
-import Image from 'next/image';
+import AuthorInfo from '@/components/AuthorInfo/AuthorInfo';
 import { useQuery } from '@tanstack/react-query';
-import { getSavedArticles, getAuthorById } from '@/lib/api/clientApi';
+import { getAuthorSaved, getAuthorById } from '@/lib/api/clientApi';
 import MessageNoStories from '@/components/MessageNoStories/MessageNoStories';
 import { useParams } from 'next/navigation';
 
@@ -11,43 +11,38 @@ export function AuthorClient() {
 
   const {
     data: user,
-    isLoading,
-    isError
+    isLoading: isAuthorLoading,
+    isError: isAuthorError
   } = useQuery({
     queryKey: ['user', id],
     queryFn: () => getAuthorById(id)
   });
 
-  if (isLoading) {
+  const { data: savedArticles } = useQuery({
+    queryKey: ['articles', id],
+    queryFn: () => getAuthorSaved(id)
+  });
+
+  if (isAuthorLoading) {
     return <p className={css.loader}>Завантаження...</p>;
   }
 
-  if (isError || !user) {
+  if (isAuthorError || !user) {
     return <p className={css.loader}>Проблема при завантаженнi</p>;
   }
 
   return (
     <section className={css.profile}>
       <div className={css.profileAvatar}>
-        <Image
-          src={user.avatarUrl || ''}
-          alt={user.name}
-          width="199"
-          height="199"
-          className={css.avatar}
-        ></Image>
-        <div>
-          <h2 className={css.name}>{user.name}</h2>
-          <p className={css.saved}>
-            Збережень:{' '}
-            <span className={css.span}>
-              {/* {data.articles.length ? data.articles.length : 0} */}
-            </span>
-          </p>
-        </div>
+        <AuthorInfo
+          avatarUrl={user.avatarUrl ?? ''}
+          name={user.name}
+          saved={savedArticles?.totalArticles ?? 0}
+        />
         <div>
           <h2 className={css.subtitle}>Статті</h2>
           <ul className={css.storiesList}>
+            {}
             <MessageNoStories
               text="Цей користувач ще не публікував статей"
               buttonText="Назад до статей"
