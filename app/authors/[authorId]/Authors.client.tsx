@@ -2,9 +2,15 @@
 import css from './Authors.module.css';
 import AuthorInfo from '@/components/AuthorInfo/AuthorInfo';
 import { useQuery } from '@tanstack/react-query';
-import { getAuthorSaved, getAuthorById } from '@/lib/api/clientApi';
+import {
+  getAuthorSaved,
+  getAuthorById,
+  getAuthorArticles
+} from '@/lib/api/clientApi';
 import MessageNoStories from '@/components/MessageNoStories/MessageNoStories';
 import { useParams } from 'next/navigation';
+import Loader from '@/components/Loader/Loader';
+import ArticlesCard from '@/components/ArticlesCard/ArticlesCard';
 
 export function AuthorClient() {
   const { id } = useParams<{ id: string }>();
@@ -23,13 +29,16 @@ export function AuthorClient() {
     queryFn: () => getAuthorSaved(id)
   });
 
-  if (isAuthorLoading) {
-    return <p className={css.loader}>Завантаження...</p>;
-  }
+  const { data: articles, isLoading: isArticlesLoading } = useQuery({
+    queryKey: ['authorArticles', id],
+    queryFn: () => getAuthorArticles(id)
+  });
 
   if (isAuthorError || !user) {
     return <p className={css.loader}>Проблема при завантаженнi</p>;
   }
+
+  const articlesList = articles?.articles ?? [];
 
   return (
     <section className={css.profile}>
@@ -42,11 +51,20 @@ export function AuthorClient() {
         <div>
           <h2 className={css.subtitle}>Статті</h2>
           <ul className={css.storiesList}>
-            {}
-            <MessageNoStories
-              text="Цей користувач ще не публікував статей"
-              buttonText="Назад до статей"
-            />
+            {(isArticlesLoading || isAuthorLoading) && <Loader />}
+
+            {articlesList.length > 0 ? (
+              articlesList.map((article) => (
+                <li key={article._id}>
+                  <ArticlesCard article={article} />
+                </li>
+              ))
+            ) : (
+              <MessageNoStories
+                text="Цей користувач ще не публікував статей"
+                buttonText="Назад до статей"
+              />
+            )}
           </ul>
         </div>
       </div>

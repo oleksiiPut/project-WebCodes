@@ -110,6 +110,12 @@ export async function getAuthorById(id: string) {
   const { data } = await client.get<User>(`/users/${id}`);
   return data;
 }
+
+export async function getAuthorArticles(id: string) {
+  const { data } = await client.get<ArticlesResponse>(`/users/${id}`);
+  return data;
+}
+
 export async function getPopularArticles(perPage = 3) {
   const { data } = await client.get<ArticlesResponse>('/articles', {
     params: {
