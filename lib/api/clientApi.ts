@@ -126,8 +126,3 @@ export async function getPopularArticles(perPage = 3) {
   });
   return data;
 }
-
-export async function getAuthorSaved(id: string) {
-  const { data } = await client.get<ArticlesResponse>(`/users/${id}/saved`);
-  return data;
-}

@@ -2,36 +2,27 @@
 import css from './Authors.module.css';
 import AuthorInfo from '@/components/AuthorInfo/AuthorInfo';
 import { useQuery } from '@tanstack/react-query';
-import {
-  getAuthorSaved,
-  getAuthorById,
-  getAuthorArticles
-} from '@/lib/api/clientApi';
+import { getAuthorById, getAuthorArticles } from '@/lib/api/clientApi';
 import MessageNoStories from '@/components/MessageNoStories/MessageNoStories';
 import { useParams } from 'next/navigation';
 import Loader from '@/components/Loader/Loader';
 import ArticlesCard from '@/components/ArticlesCard/ArticlesCard';
 
 export function AuthorClient() {
-  const { id } = useParams<{ id: string }>();
+  const { authorId } = useParams<{ authorId: string }>();
 
   const {
     data: user,
     isLoading: isAuthorLoading,
     isError: isAuthorError
   } = useQuery({
-    queryKey: ['user', id],
-    queryFn: () => getAuthorById(id)
-  });
-
-  const { data: savedArticles } = useQuery({
-    queryKey: ['articles', id],
-    queryFn: () => getAuthorSaved(id)
+    queryKey: ['user', authorId],
+    queryFn: () => getAuthorById(authorId)
   });
 
   const { data: articles, isLoading: isArticlesLoading } = useQuery({
-    queryKey: ['authorArticles', id],
-    queryFn: () => getAuthorArticles(id)
+    queryKey: ['authorArticles', authorId],
+    queryFn: () => getAuthorArticles(authorId)
   });
 
   if (isAuthorError || !user) {
@@ -46,7 +37,7 @@ export function AuthorClient() {
         <AuthorInfo
           avatarUrl={user.avatarUrl ?? ''}
           name={user.name}
-          saved={savedArticles?.totalArticles ?? 0}
+          saved={articles?.totalArticles ?? 0}
         />
         <div>
           <h2 className={css.subtitle}>Статті</h2>

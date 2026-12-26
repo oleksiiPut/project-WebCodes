@@ -5,12 +5,12 @@ import { HydrationBoundary, dehydrate } from '@tanstack/react-query';
 import { getAuthorById } from '@/lib/api/clientApi';
 
 type Props = {
-  params: Promise<{ id: string }>;
+  params: Promise<{ authorId: string }>;
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { id } = await params;
-  const user = await getAuthorById(id);
+  const { authorId } = await params;
+  const user = await getAuthorById(authorId);
 
   return {
     title: `User: ${user.name}`,
@@ -18,18 +18,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: `User: ${user.name}`,
       description: `Profile of ${user.name}`,
-      url: `https://website.com/users/${id}`
+      url: `https://website.com/users/${authorId}`
     }
   };
 }
 
 export default async function AuthorPage({ params }: Props) {
-  const { id } = await params;
+  const { authorId } = await params;
   const queryClient = new QueryClient();
 
   await queryClient.prefetchQuery({
-    queryKey: ['author', id],
-    queryFn: () => getAuthorById(id)
+    queryKey: ['author', authorId],
+    queryFn: () => getAuthorById(authorId)
   });
 
   return (
