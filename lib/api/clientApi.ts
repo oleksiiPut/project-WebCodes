@@ -106,13 +106,26 @@ export async function getSavedArticles(page = 1, perPage = 6) {
   return data;
 }
 
+export async function getAuthorById(authorId: string) {
+  const { data } = await client.get<User>(`/users/${authorId}`);
+  return data;
+}
+
+export async function getAuthorProfile(authorId: string, page: number) {
+  const { data } = await client.get(`/users/${authorId}`, {
+    params: { page }
+  });
+
+  return data;
+}
+
 export async function getPopularArticles(perPage = 3) {
-  const { data } = await client.get<ArticlesResponse>("/articles", {
+  const { data } = await client.get<ArticlesResponse>('/articles', {
     params: {
       page: 1,
       perPage,
-      type: "popular",
-    },
+      type: 'popular'
+    }
   });
   return data;
 }

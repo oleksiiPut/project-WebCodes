@@ -1,0 +1,80 @@
+.profile {
+  padding: 32px 0 64px 0;
+  background: #fbf5ff;
+}
+
+.profileAvatar {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+}
+
+.subtitle {
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: #000;
+  margin-bottom: 40px;
+}
+
+.paginationBtn {
+  margin-top: 40px;
+  border: 1px solid #9a00ff;
+  border-radius: 8px;
+  padding: 6px 12px;
+  text-align: center;
+  width: 100%;
+  background: #9a00ff;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #fff;
+  transition: all 0.4s ease;
+}
+
+.paginationBtn:hover,
+.paginationBtn:focus {
+  background: #f1deff;
+  color: #000;
+}
+
+.paginationBtn:active {
+  background: #b84cff;
+}
+
+.paginationBtn.disabled {
+  background: #9a00ff;
+  opacity: 0.3;
+}
+
+@media (min-width: 768px) {
+  .profileAvatar {
+    flex-direction: row;
+    justify-content: flex-start;
+  }
+
+  .subtitle {
+    font-size: 44px;
+  }
+}
+
+@media (min-width: 1312px) {
+  .profile {
+    padding: 48px 0 72px 0;
+  }
+
+  .profileAvatar {
+    gap: 48px;
+  }
+
+  .subtitle {
+    font-size: 52px;
+  }
+
+  .paginationBtn {
+    font-size: 18px;
+  }
+}

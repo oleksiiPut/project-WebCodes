@@ -1,4 +1,4 @@
-import ProfileTabs from "@/components/ProfileTabs/ProfileTabs";
+import ProfileTabs from '@/components/ProfileTabs/ProfileTabs';
 
 export default function ProfilePage() {
   return (
