@@ -1,3 +1,5 @@
+import { Article } from './article';
+
 export interface User {
   _id: string;
   name: string;
@@ -11,4 +13,15 @@ export interface RegisterRequest {
   password: string;
 }
 
-export type LoginRequest = Pick<RegisterRequest, "email" | "password">;
+export interface AuthorProfileReaponse {
+  user: {
+    _id: string;
+    name: string;
+    avatarUrl: string | null;
+  };
+  articles: Article[];
+  totalArticles: number;
+  totalPages: number;
+}
+
+export type LoginRequest = Pick<RegisterRequest, 'email' | 'password'>;

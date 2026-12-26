@@ -106,13 +106,16 @@ export async function getSavedArticles(page = 1, perPage = 6) {
   return data;
 }
 
-export async function getAuthorById(id: string) {
-  const { data } = await client.get<User>(`/users/${id}`);
+export async function getAuthorById(authorId: string) {
+  const { data } = await client.get<User>(`/users/${authorId}`);
   return data;
 }
 
-export async function getAuthorArticles(id: string) {
-  const { data } = await client.get<ArticlesResponse>(`/users/${id}`);
+export async function getAuthorProfile(authorId: string, page: number) {
+  const { data } = await client.get(`/users/${authorId}`, {
+    params: { page }
+  });
+
   return data;
 }
 
