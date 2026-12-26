@@ -1,0 +1,19 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 127px;
+  height: 48px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid #9a00ff;
+  background-color: #9a00ff;
+  color: #ffffff;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
