@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { isAxiosError } from "axios";
 import toast from "react-hot-toast";
 import Modal from "@/components/Modal/Modal";
@@ -28,9 +29,9 @@ export default function SaveArticleAction({
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
+  const queryClient = useQueryClient();
   const authStatus = useAuthStore((state) => state.status);
   const user = useAuthStore((state) => state.user);
-  const setUser = useAuthStore((state) => state.setUser);
   const isSaved = user?.savedArticles?.includes(articleId) ?? false;
 
   async function handleClick() {
@@ -48,7 +49,17 @@ export default function SaveArticleAction({
       const result = isSaved
         ? await removeSavedArticle(articleId)
         : await addSavedArticle(articleId);
-      setUser({ ...user, savedArticles: result.savedArticles });
+      const currentAuth = useAuthStore.getState();
+      if (currentAuth.status === "authenticated" && currentAuth.user === user) {
+        currentAuth.setUser({
+          ...currentAuth.user,
+          savedArticles: result.savedArticles,
+        });
+      }
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ["savedArticles"] }),
+        queryClient.invalidateQueries({ queryKey: ["articles", "popular"] }),
+      ]);
       toast.success(
         isSaved ? "Статтю видалено зі збережених" : "Статтю збережено",
       );
