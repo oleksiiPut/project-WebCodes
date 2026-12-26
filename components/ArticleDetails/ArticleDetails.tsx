@@ -52,7 +52,7 @@ export default function ArticleDetails({ article }: { article: ArticleDetailsDat
           <aside className={styles.save}>
             <h2>Збережіть собі статтю</h2>
             <p>Вона буде доступна у вашому профілі у розділі «Збережене».</p>
-            <SaveArticleAction />
+            <SaveArticleAction articleId={article._id} />
           </aside>
         </div>
       </article>

@@ -106,6 +106,24 @@ export async function getSavedArticles(page = 1, perPage = 6) {
   return data;
 }
 
+interface SavedArticlesResponse {
+  savedArticles: string[];
+}
+
+export async function addSavedArticle(articleId: string) {
+  const { data } = await client.post<SavedArticlesResponse>(
+    `/users/me/saved/${encodeURIComponent(articleId)}`,
+  );
+  return data;
+}
+
+export async function removeSavedArticle(articleId: string) {
+  const { data } = await client.delete<SavedArticlesResponse>(
+    `/users/me/saved/${encodeURIComponent(articleId)}`,
+  );
+  return data;
+}
+
 export class ArticleApiError extends Error {
   constructor(
     message: string,
