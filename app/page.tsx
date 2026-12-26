@@ -1,5 +1,6 @@
 import Hero from "@/components/Hero/Hero";
 import About from "@/components/About/About";
+import OurAuthors from "@/components/OurAuthors/OurAuthors";
 import Join from "@/components/Join/Join";
 import Popular from "@/components/Popular/Popular";
 
@@ -14,7 +15,7 @@ export default function HomePage() {
         tabletPerPage={4}
         mobilePerPage={4}
       />
-      {/* Тут буде секція OurAuthors (№13) */}
+      <OurAuthors />
       <Join />
     </>
   );
