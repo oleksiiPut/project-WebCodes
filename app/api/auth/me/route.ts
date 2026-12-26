@@ -29,8 +29,13 @@ export async function GET(req: NextRequest) {
     const user = data?.data?.user ?? data?.user ?? data?.data ?? data;
     if (typeof user?._id !== "string" || typeof user?.name !== "string")
       return reply({ message: "Невідомий формат профілю" }, 502);
-    const { _id, name, email, avatarUrl } = user;
-    return reply({ _id, name, email, avatarUrl }, 200);
+    if (
+      !Array.isArray(user.savedArticles) ||
+      !user.savedArticles.every((articleId: unknown) => typeof articleId === "string")
+    )
+      return reply({ message: "Невідомий формат збережених статей" }, 502);
+    const { _id, name, email, avatarUrl, savedArticles } = user;
+    return reply({ _id, name, email, avatarUrl, savedArticles }, 200);
   } catch (error) {
     const status = isAxiosError(error) ? error.response?.status : undefined;
     if (status === 401 || status === 403)
