@@ -24,7 +24,7 @@ export default function AuthorInfo({
       <div>
         <h2 className={css.name}>{name}</h2>
         <p className={css.saved}>
-          Збережень:
+          Опубліковано статей:
           <span className={css.span}>{saved}</span>
         </p>
       </div>

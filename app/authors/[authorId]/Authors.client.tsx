@@ -1,7 +1,7 @@
 'use client';
 import css from './Authors.module.css';
 import AuthorInfo from '@/components/AuthorInfo/AuthorInfo';
-import { useQuery } from '@tanstack/react-query';
+import { useInfiniteQuery } from '@tanstack/react-query';
 import { getAuthorProfile } from '@/lib/api/clientApi';
 import MessageNoStories from '@/components/MessageNoStories/MessageNoStories';
 import { useParams } from 'next/navigation';
@@ -15,9 +15,24 @@ export function AuthorClient() {
 
   const [page, setPage] = useState(1);
 
-  const { data, isLoading, isError } = useQuery<AuthorProfileReaponse>({
+  const {
+    data,
+    isLoading,
+    isError,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage
+  } = useInfiniteQuery<AuthorProfileReaponse>({
     queryKey: ['user', authorId, page],
-    queryFn: () => getAuthorProfile(authorId, page)
+    queryFn: ({ pageParam }) => getAuthorProfile(authorId, pageParam as number),
+    initialPageParam: 1,
+    getNextPageParam: (lastPage, allPages) => {
+      if (allPages.length < lastPage.totalPages) {
+        return allPages.length + 1;
+      }
+
+      return undefined;
+    }
   });
 
   if (isLoading) {
@@ -27,8 +42,9 @@ export function AuthorClient() {
   if (isError || !data) {
     return <p className={css.loader}>Проблема при завантаженнi</p>;
   }
+  const { user, totalArticles } = data.pages[0];
 
-  const { user, articles, totalArticles, totalPages } = data;
+  const articles = data.pages.flatMap((page) => page.articles);
 
   return (
     <section className={css.profile}>
@@ -54,14 +70,16 @@ export function AuthorClient() {
               />
             )}
           </ul>
-          <button
-            type="button"
-            disabled={page === totalPages}
-            onClick={() => setPage(page + 1)}
-            className={css.paginationBtn}
-          >
-            Показати ще
-          </button>
+          {hasNextPage && (
+            <button
+              type="button"
+              onClick={() => fetchNextPage()}
+              disabled={isFetchingNextPage}
+              className={css.paginationBtn}
+            >
+              Показати ще
+            </button>
+          )}
         </div>
       </div>
     </section>

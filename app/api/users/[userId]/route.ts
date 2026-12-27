@@ -4,14 +4,15 @@ import { isAxiosError } from 'axios';
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: Promise<{ authorId: string }> }
+  { params }: { params: Promise<{ userId: string }> }
 ) {
   try {
-    const { authorId } = await params;
+    const { userId } = await params;
     const page = request.nextUrl.searchParams.get('page') ?? '1';
+    const perPage = request.nextUrl.searchParams.get('perPage') ?? '6';
 
-    const { data } = await api.get(`/users/${authorId}`, {
-      params: { page }
+    const { data } = await api.get(`/users/${userId}`, {
+      params: { page, perPage }
     });
 
     return NextResponse.json(data);
