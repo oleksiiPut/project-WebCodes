@@ -1,88 +1,29 @@
 //виклик <HabbitsArticles  source="articles" /> ('articles','home','saved','author','my','history')
+//виклик <HabbitsArticles  source=“author” authorId={authorId} />
+//виклик <HabbitsArticles  source=“my” authorId={user._id} />
+//для зручності використання HabbitsArticles додала ще два файла: articlesConfig.ts,articlesTable.ts
+//файл 'components/HabbitsArticles/articlesTable.ts' - це таблиця налаштування компонента
+// для різних сторінок 
 
 'use client';
 
 import { useEffect, useState } from 'react';
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import toast from 'react-hot-toast';
-import {
-  getArticles,
-  getCategories,
-  getPopularArticles,
-  getSavedArticles,
-} from '@/lib/api/clientApi';
-import { ArticlesResponse } from '@/types/article';
+import { getCategories } from '@/lib/api/clientApi';
 import CategoriesFilter from '@/components/CategoriesFilter/CategoriesFilter';
 import ArticlesCard from '@/components/ArticlesCard/ArticlesCard';
 import Pagination from '@/components/Pagination/Pagination';
 import Loader from '@/components/Loader/Loader';
 import css from './HabbitsArticles.module.css';
 
-export type ArticlesSource = 'articles' | 'home' | 'saved' | 'author' | 'my' | 'history';
+import {
+  ARTICLES_CONFIG,
+  ArticlesSource,
+  PerPageBreakpoints,
+} from './articlesConfig';
 
-interface FetchContext {
-  page: number;
-  perPage: number;
-  category?: string;
-  authorId?: string;
-}
 
-interface SourceConfig {
-  fetcher: (ctx: FetchContext, signal?: AbortSignal) => Promise<ArticlesResponse>;
-  perPage: {
-    desktop: number; // >= 1440px
-    tablet: number;  // >= 768px
-    mobile: number;  // < 768px
-  };
-  showFilters: boolean;
-  showPagination: boolean;
-}
-
-const ARTICLES_CONFIG: Record<ArticlesSource, SourceConfig> = {
-  articles: {
-    fetcher: ({ page, perPage, category }, signal) =>
-      getArticles({ page, perPage, category }, signal),
-    perPage: { desktop: 9, tablet: 8, mobile: 8 },
-    showFilters: true,
-    showPagination: true,
-  },
-  home: {
-    fetcher: ({ perPage }) =>
-      getPopularArticles( perPage ),
-    perPage: { desktop: 3, tablet: 4, mobile: 4 },
-    showFilters: false,
-    showPagination: false,
-  },
-   history: {
-    fetcher: ({ perPage }) =>
-      getPopularArticles( perPage ),
-    perPage: { desktop: 3, tablet: 2, mobile: 3 },
-    showFilters: false,
-    showPagination: false,
-  },
-  saved: {
-    fetcher: ({ page, perPage }) => getSavedArticles(page, perPage),
-    perPage: { desktop: 6, tablet: 6, mobile: 6 },
-    showFilters: false,
-    showPagination: true,
-  },
-  author: {
-    // Замінити на getAuthorArticles({ authorId, page, perPage }, signal), коли з'явиться в clientApi
-    fetcher: ({ page, perPage }, signal) =>
-      getArticles({ page, perPage }, signal),
-    perPage: { desktop: 6, tablet: 6, mobile: 6 },
-    showFilters: false,
-    showPagination: true,
-  },
-  my: {
-    // Замінити на getMyArticles({ page, perPage }, signal), коли з'явиться в clientApi
-    fetcher: ({ page, perPage }, signal) =>
-      getArticles({ page, perPage }, signal),
-    perPage: { desktop: 6, tablet: 6, mobile: 6 },
-    showFilters: false,
-    showPagination: true,
-  },
-};
 
 interface HabbitsArticlesProps {
   /** Джерело статей: визначає API-функцію, кількість карток на брейкпоінтах, фільтри та пагінацію */
@@ -100,12 +41,10 @@ interface HabbitsArticlesProps {
 }
 
 function useResponsivePerPage(
-  configPerPage: SourceConfig['perPage'],
+  { desktop, tablet, mobile }: PerPageBreakpoints,
   fixedPerPage?: number
 ): number {
-  const [responsivePerPage, setResponsivePerPage] = useState<number>(
-    configPerPage.mobile
-  );
+  const [responsivePerPage, setResponsivePerPage] = useState<number>(mobile);
 
   useEffect(() => {
     if (fixedPerPage !== undefined) return;
@@ -115,11 +54,11 @@ function useResponsivePerPage(
 
     const updatePerPage = () => {
       if (desktopQuery.matches) {
-        setResponsivePerPage(configPerPage.desktop);
+        setResponsivePerPage(desktop);
       } else if (tabletQuery.matches) {
-        setResponsivePerPage(configPerPage.tablet);
+        setResponsivePerPage(tablet);
       } else {
-        setResponsivePerPage(configPerPage.mobile);
+        setResponsivePerPage(mobile);
       }
     };
 
@@ -131,7 +70,7 @@ function useResponsivePerPage(
       desktopQuery.removeEventListener('change', updatePerPage);
       tabletQuery.removeEventListener('change', updatePerPage);
     };
-  }, [configPerPage, fixedPerPage]);
+  }, [desktop, tablet, mobile, fixedPerPage]);
 
   return fixedPerPage ?? responsivePerPage;
 }
@@ -152,7 +91,7 @@ export default function HabbitsArticles({
     initialCategory
   );
   const perPage = useResponsivePerPage(config.perPage, fixedPerPage);
-
+ 
   const {
     data: categories = [],
     isLoading: isCategoriesLoading,
