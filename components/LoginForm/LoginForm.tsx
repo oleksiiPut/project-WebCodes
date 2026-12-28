@@ -85,7 +85,7 @@ export default function LoginForm() {
                 name="email"
                 component="p"
                 id="email-error"
-                className="field-error"
+                className={`field-error ${css.error}`}
               />
             </div>
 
@@ -105,7 +105,7 @@ export default function LoginForm() {
                 name="password"
                 component="p"
                 id="password-error"
-                className="field-error"
+                className={`field-error ${css.error}`}
               />
             </div>
 
