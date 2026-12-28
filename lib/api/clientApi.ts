@@ -1,6 +1,7 @@
 import axios, { AxiosError, isAxiosError, type InternalAxiosRequestConfig } from 'axios';
 import type { LoginRequest, RegisterRequest, User } from '@/types/user';
 import type { ArticlesResponse } from '@/types/article';
+import type { Category } from '@/types/category';
 import type { ArticleDetailsData } from '@/types/articleDetails';
 import { useAuthStore } from '@/lib/store/authStore';
 import { refreshSession } from './authApi';
@@ -217,4 +218,21 @@ export async function getPopularArticles(perPage = 3) {
     },
   });
   return data;
+}
+
+export const getCategories = async (signal?: AbortSignal): Promise<Category[]> => {
+  const { data } = await client.get<Category[]>('/categories', { signal });
+  return data;
+};
+
+export async function createArticle(payload: FormData): Promise<string | null> {
+  const { data } = await client.post('/articles', payload, { timeout: 35000 });
+  // The article itself contains an "article" text field, so only consider
+  // objects when extracting an ID from wrapped or unwrapped responses.
+  for (const candidate of [data?.data?.article, data?.article, data?.data, data]) {
+    if (!candidate || typeof candidate !== 'object') continue;
+    const id = candidate._id ?? candidate.id ?? candidate.articleId;
+    if (typeof id === 'string' && id.trim()) return id;
+  }
+  return null;
 }

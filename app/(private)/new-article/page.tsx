@@ -1,3 +1,5 @@
+import CreateArticle from "@/components/CreateArticle/CreateArticle";
+
 export default function NewArticlePage() {
-  return <h1>Створення історії</h1>;
+  return <CreateArticle />;
 }
