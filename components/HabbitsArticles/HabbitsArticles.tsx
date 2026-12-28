@@ -8,7 +8,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
+import { useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-query';
 import toast from 'react-hot-toast';
 import { getCategories } from '@/lib/api/clientApi';
 import CategoriesFilter from '@/components/CategoriesFilter/CategoriesFilter';
@@ -91,7 +91,18 @@ export default function HabbitsArticles({
     initialCategory
   );
   const perPage = useResponsivePerPage(config.perPage, fixedPerPage);
- 
+  const queryClient = useQueryClient();
+
+  function handleCategoryChange(category: string | undefined) {
+    if (category === selectedCategory) return;
+    queryClient.removeQueries({
+      queryKey: [source, { category, perPage, authorId }],
+      exact: true,
+      type: 'inactive',
+    });
+    setSelectedCategory(category);
+  }
+
   const {
     data: categories = [],
     isLoading: isCategoriesLoading,
@@ -149,13 +160,15 @@ export default function HabbitsArticles({
         <CategoriesFilter
           categories={categories}
           selectedCategory={selectedCategory}
-          onSelectCategory={setSelectedCategory}
+          onSelectCategory={handleCategoryChange}
           isLoading={isCategoriesLoading}
         />
       )}
 
       {isLoading ? (
         <Loader className={css.loader} />
+      ) : isError && articles.length === 0 ? (
+        <p className={css.statusText} role="alert">Не вдалося завантажити статті.</p>
       ) : articles.length === 0 ? (
         <p className={css.statusText}>Статей поки немає.</p>
       ) : (

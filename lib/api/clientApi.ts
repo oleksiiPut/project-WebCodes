@@ -227,8 +227,7 @@ export async function getPopularArticles(perPage = 3) {
   });
   return data;
 }
-  //#7
-  export const getCategories = async (signal?: AbortSignal): Promise<Category[]> => {
+export const getCategories = async (signal?: AbortSignal): Promise<Category[]> => {
   const { data } = await client.get<Category[]>('/categories', { signal });
   return data;
 };
@@ -243,4 +242,15 @@ export const getArticles = async (
   });
   return data;
 };
-//#7
+
+export const getOwnArticles = async (
+  page: number,
+  perPage: number,
+  signal?: AbortSignal
+): Promise<ArticlesResponse> => {
+  const { data } = await client.get<ArticlesResponse>('/users/me/articles', {
+    params: { page, perPage },
+    signal,
+  });
+  return data;
+};

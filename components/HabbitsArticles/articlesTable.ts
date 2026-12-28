@@ -2,7 +2,8 @@ import {
   getArticles,
   getPopularArticles,
   getSavedArticles,
-  getAuthorProfile
+  getAuthorProfile,
+  getOwnArticles
 } from '@/lib/api/clientApi';
 import { ConfigRow } from './articlesConfig';
 
@@ -18,6 +19,6 @@ export const ARTICLES_TABLE = {
   history:  [({ perPage }) => getPopularArticles(perPage),                                    3, 2, 3, false, false],
   saved:    [({ page, perPage }) => getSavedArticles(page, perPage),                          6, 6, 6, false, true ],
   author:   [({ authorId, page }) => getAuthorProfile(authorId!, page ),                      6, 6, 6, false, true ],
-  my:       [({ authorId, page }) => getAuthorProfile(authorId!, page),                       6, 6, 6, false, true ],
+  my:       [({ page, perPage }, s) => getOwnArticles(page, perPage, s),                       6, 6, 6, false, true ],
 } satisfies Record<string, ConfigRow>;
 
