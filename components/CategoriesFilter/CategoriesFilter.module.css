@@ -1,0 +1,91 @@
+.wrapper {
+    margin-bottom: 24px;
+}
+
+.mobileWrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.mobileLabel {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--color-text);
+}
+
+.selectContainer {
+    position: relative;
+}
+
+.select {
+    appearance: none;
+    padding-right: 36px;
+    min-height: 40px;
+    background-color: var(--color-white);
+}
+
+.selectArrow {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.tabsList {
+    display: none;
+}
+
+@media (min-width: 768px) {
+    .wrapper {
+        margin-bottom: 32px;
+    }
+
+    .mobileWrapper {
+        display: none;
+    }
+
+    .tabsList {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        row-gap: 10px;
+        column-gap: 0;
+        max-width: 704px;
+        margin-inline: auto;
+    }
+
+    .tabBtn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 36px;
+        padding: 6px 12px;
+        border-radius: var(--radius-small);
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 1.5;
+        color: var(--color-text);
+        background: transparent;
+        transition: background-color 0.2s ease;
+    }
+
+    .tabBtn:hover:not(.activeTab),
+    .activeTab {
+        background-color: rgb(0 0 0 / 5%);
+    }
+}
+
+@media (min-width: 1440px) {
+    .tabsList {
+        max-width: 740px;
+    }
+
+    .tabBtn {
+        min-height: 39px;
+        font-size: 18px;
+    }
+}

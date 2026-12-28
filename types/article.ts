@@ -19,3 +19,11 @@ export interface ArticlesResponse {
   totalPages: number;
   articles: Article[];
 }
+//#7
+export interface GetArticlesParams {
+  page?: number;
+  perPage?: number;
+  category?: string;
+  type?: 'popular';
+}
+//#7

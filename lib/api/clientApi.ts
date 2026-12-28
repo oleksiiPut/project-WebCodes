@@ -1,6 +1,7 @@
-import axios, { AxiosError, isAxiosError, type InternalAxiosRequestConfig } from 'axios';
+import type { ArticlesResponse, GetArticlesParams } from "@/types/article";
+import { Category } from '@/types/category';
 import type { LoginRequest, RegisterRequest, User } from '@/types/user';
-import type { ArticlesResponse } from '@/types/article';
+import axios, { AxiosError, isAxiosError, type InternalAxiosRequestConfig } from 'axios';
 import type { ArticleDetailsData } from '@/types/articleDetails';
 import { useAuthStore } from '@/lib/store/authStore';
 import { refreshSession } from './authApi';
@@ -103,6 +104,14 @@ export async function getSavedArticles(page = 1, perPage = 6) {
   const { data } = await client.get<ArticlesResponse>('/users/me/saved', {
     params: { page, perPage }
   });
+  return data;
+}
+
+export async function getAuthorProfile(authorId: string, page: number) {
+  const { data } = await client.get(`/users/${authorId}`, {
+    params: { page }
+  });
+
   return data;
 }
 
@@ -218,3 +227,30 @@ export async function getPopularArticles(perPage = 3) {
   });
   return data;
 }
+export const getCategories = async (signal?: AbortSignal): Promise<Category[]> => {
+  const { data } = await client.get<Category[]>('/categories', { signal });
+  return data;
+};
+
+export const getArticles = async (
+  params: GetArticlesParams,
+  signal?: AbortSignal
+): Promise<ArticlesResponse> => {
+  const { data } = await client.get<ArticlesResponse>('/articles', {
+    params,
+    signal,
+  });
+  return data;
+};
+
+export const getOwnArticles = async (
+  page: number,
+  perPage: number,
+  signal?: AbortSignal
+): Promise<ArticlesResponse> => {
+  const { data } = await client.get<ArticlesResponse>('/users/me/articles', {
+    params: { page, perPage },
+    signal,
+  });
+  return data;
+};
