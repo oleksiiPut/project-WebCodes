@@ -114,6 +114,7 @@ export default function CreateArticleForm() {
             "articles",
             "ownArticles",
             "myArticles",
+            "my",
             "userArticles",
             "authorArticles",
             "authors",

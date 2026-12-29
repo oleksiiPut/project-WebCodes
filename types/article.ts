@@ -19,6 +19,11 @@ export interface ArticlesResponse {
   totalPages: number;
   articles: Article[];
 }
+
+export interface Category {
+  _id: string;
+  name: string;
+}
 //#7
 export interface GetArticlesParams {
   page?: number;
