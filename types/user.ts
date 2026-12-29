@@ -12,11 +12,19 @@ export interface RegisterRequest {
   password: string;
 }
 
+export interface PublicAuthor {
+  _id: string;
+  name: string;
+  avatarUrl: string;
+  articlesAmount: number;
+}
+
 export interface UsersResponse {
   page: number;
   perPage: number;
   totalUsers: number;
   totalPages: number;
-  users: User[];
+  users: PublicAuthor[];
 }
+
 export type LoginRequest = Pick<RegisterRequest, "email" | "password">;
