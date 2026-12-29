@@ -254,3 +254,15 @@ export const getOwnArticles = async (
   });
   return data;
 };
+
+export async function createArticle(payload: FormData): Promise<string | null> {
+  const { data } = await client.post('/articles', payload, { timeout: 35000 });
+  // The article itself contains an "article" text field, so only consider
+  // objects when extracting an ID from wrapped or unwrapped responses.
+  for (const candidate of [data?.data?.article, data?.article, data?.data, data]) {
+    if (!candidate || typeof candidate !== 'object') continue;
+    const id = candidate._id ?? candidate.id ?? candidate.articleId;
+    if (typeof id === 'string' && id.trim()) return id;
+  }
+  return null;
+}
