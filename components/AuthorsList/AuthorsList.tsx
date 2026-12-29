@@ -1,10 +1,10 @@
 import AuthorCard from "@/components/AuthorCard/AuthorCard";
-import LoadMoreButton from "@/components/LoadMoreButton/LoadMoreButton";
-import type { User } from "@/types/user";
+import Pagination from "@/components/Pagination/Pagination";
+import type { PublicAuthor } from "@/types/user";
 import css from "./AuthorsList.module.css";
 
 interface AuthorsListProps {
-  authors: User[];
+  authors: PublicAuthor[];
   onLoadMore?: () => void;
   hasMore?: boolean;
   isLoadingMore?: boolean;
@@ -32,7 +32,11 @@ export default function AuthorsList({
 
       {hasMore && onLoadMore && (
         <div className={css.actions}>
-          <LoadMoreButton onClick={onLoadMore} isLoading={isLoadingMore} />
+          <Pagination
+            hasNextPage={hasMore}
+            isFetchingNextPage={isLoadingMore}
+            onLoadMore={onLoadMore}
+          />
         </div>
       )}
     </div>
