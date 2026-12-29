@@ -1,0 +1,32 @@
+.section {
+  padding-block: 24px 64px;
+}
+
+.content {
+  max-width: 864px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.content > h1 {
+  font-size: 32px;
+  line-height: 1.1;
+}
+
+@media (min-width: 768px) {
+  .content > h1 {
+    font-size: 48px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .section {
+    padding-block: 64px;
+  }
+
+  .content > h1 {
+    font-size: 52px;
+  }
+}
