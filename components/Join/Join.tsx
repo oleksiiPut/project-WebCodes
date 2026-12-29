@@ -13,7 +13,7 @@ export default function Join() {
       <div className="container">
         <div className={styles.banner}>
           <Image
-            src="/images/home/join.png"
+            src="/images/home/join.webp"
             alt=""
             fill
             sizes="(min-width: 1440px) 1312px, (min-width: 768px) 704px, 335px"
