@@ -1,10 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
-import type { User } from "@/types/user";
+import type { PublicAuthor } from "@/types/user";
 import css from "./AuthorCard.module.css";
 
 interface AuthorCardProps {
-  author: User;
+  author: PublicAuthor;
 }
 
 export default function AuthorCard({ author }: AuthorCardProps) {
@@ -35,6 +35,7 @@ export default function AuthorCard({ author }: AuthorCardProps) {
         </div>
 
         <h3 className={css.name}>{author.name}</h3>
+        <span>Статей: {author.articlesAmount}</span>
         <span className={css.action}>Переглянути профіль</span>
       </Link>
     </article>
