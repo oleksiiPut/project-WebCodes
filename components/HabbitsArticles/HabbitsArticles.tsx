@@ -13,6 +13,7 @@ import toast from 'react-hot-toast';
 import { getCategories } from '@/lib/api/clientApi';
 import CategoriesFilter from '@/components/CategoriesFilter/CategoriesFilter';
 import ArticlesCard from '@/components/ArticlesCard/ArticlesCard';
+import MessageNoStories from '@/components/MessageNoStories/MessageNoStories';
 import Pagination from '@/components/Pagination/Pagination';
 import Loader from '@/components/Loader/Loader';
 import css from './HabbitsArticles.module.css';
@@ -169,6 +170,12 @@ export default function HabbitsArticles({
         <Loader className={css.loader} />
       ) : isError && articles.length === 0 ? (
         <p className={css.statusText} role="alert">Не вдалося завантажити статті.</p>
+      ) : articles.length === 0 && source === 'my' ? (
+        <MessageNoStories
+          text="У вас ще немає жодної опублікованої статті"
+          buttonText="Написати статтю"
+          href="/new-article"
+        />
       ) : articles.length === 0 ? (
         <p className={css.statusText}>Статей поки немає.</p>
       ) : (
