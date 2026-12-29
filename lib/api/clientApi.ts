@@ -1,6 +1,6 @@
 import type { ArticlesResponse, GetArticlesParams } from "@/types/article";
 import { Category } from '@/types/category';
-import type { LoginRequest, RegisterRequest, User } from '@/types/user';
+import type { LoginRequest, RegisterRequest, User, UsersResponse } from '@/types/user';
 import axios, { AxiosError, isAxiosError, type InternalAxiosRequestConfig } from 'axios';
 import type { ArticleDetailsData } from '@/types/articleDetails';
 import { useAuthStore } from '@/lib/store/authStore';
@@ -265,4 +265,16 @@ export async function createArticle(payload: FormData): Promise<string | null> {
     if (typeof id === 'string' && id.trim()) return id;
   }
   return null;
+}
+
+export async function getAuthors(
+  page = 1,
+  perPage = 6,
+  signal?: AbortSignal,
+): Promise<UsersResponse> {
+  const { data } = await client.get<UsersResponse>('/users', {
+    params: { page, perPage },
+    signal,
+  });
+  return data;
 }
