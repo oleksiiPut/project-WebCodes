@@ -37,3 +37,9 @@
   color: inherit;
   text-decoration: underline;
 }
+
+@media (min-width: 1440px) {
+  .subtitle {
+    font-size: 20px;
+  }
+}

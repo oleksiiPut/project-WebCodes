@@ -218,6 +218,10 @@ picture {
   box-shadow: 0 0 0 1px var(--color-error);
 }
 
+.field[aria-invalid="true"]:not(select) {
+  color: var(--color-error);
+}
+
 .field-error {
   color: var(--color-error);
   font-size: 12px;

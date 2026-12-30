@@ -20,6 +20,7 @@ const validationSchema = Yup.object({
   email: Yup.string()
     .trim()
     .email("Некоректна пошта")
+    .matches(/\.[^\s@.]{2,}$/, "Некоректна пошта")
     .max(64, "Максимум 64 символи")
     .required("Вкажіть пошту"),
   password: Yup.string()

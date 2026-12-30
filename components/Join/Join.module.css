@@ -1,5 +1,5 @@
 .join {
-  padding-block: 32px;
+  padding-block: 40px;
 }
 
 .banner {
@@ -46,6 +46,10 @@
 }
 
 @media (min-width: 768px) {
+  .join {
+    padding-block: 32px;
+  }
+
   .banner {
     min-height: 346px;
   }
