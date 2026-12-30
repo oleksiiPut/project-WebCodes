@@ -5,20 +5,23 @@ import Loader from "@/components/Loader/Loader";
 import ArticlesCard from "@/components/ArticlesCard/ArticlesCard";
 import { useQuery, keepPreviousData } from "@tanstack/react-query";
 import { getSavedArticles } from "@/lib/api/clientApi";
+import { useAuthStore } from "@/lib/store/authStore"; 
 import MessageNoStories from "@/components/MessageNoStories/MessageNoStories";
+import Pagination from "@/components/Pagination/Pagination"; 
 import css from "./SavedArticles.module.css";
 
 const PER_PAGE = 6;
 export default function SavedArticles() {
   const [page, setPage] = useState(1);
-
-  const { data, isLoading, isError } = useQuery({
-    queryKey: ["savedArticles", page],
+  const userId = useAuthStore((state) => state.user?._id);
+  const { data, isLoading, isError, isPlaceholderData } = useQuery({
+    queryKey: ["savedArticles", userId, page],
     queryFn: () => getSavedArticles(1, PER_PAGE * page),
     placeholderData: keepPreviousData,
+    enabled: Boolean(userId),
   });
 
-  if (isLoading) {
+  if (!userId || isLoading) {
     return <Loader />;
   }
 
@@ -39,7 +42,7 @@ export default function SavedArticles() {
   const hasMore = data.articles.length < data.totalArticles;
 
   return (
-    <div className={css.wrapper}>
+    <div>
       <ul className={css.list}>
         {data.articles.map((article) => (
           <li className={css.item} key={article._id}>
@@ -48,15 +51,9 @@ export default function SavedArticles() {
         ))}
       </ul>
 
-      {hasMore && (
-        <button
-          type="button"
-          className={`button-primary ${css.loadMore}`}
-          onClick={() => setPage(page + 1)}
-        >
-          Показати ще
-        </button>
-      )}
+      <Pagination hasNextPage={hasMore}
+        isFetchingNextPage={isPlaceholderData} onLoadMore={() => setPage(page + 1)} 
+      />
     </div>
   );
 }
