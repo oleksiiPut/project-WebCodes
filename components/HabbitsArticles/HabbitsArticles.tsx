@@ -131,6 +131,7 @@ export default function HabbitsArticles({
   } = useInfiniteQuery({
     queryKey: [source, { category: selectedCategory, perPage, authorId }],
     initialPageParam: 1,
+    staleTime: source === 'author' ? 30_000 : 0,
     queryFn: ({ pageParam, signal }) =>
       config.fetcher(
         {
@@ -175,6 +176,11 @@ export default function HabbitsArticles({
           text="У вас ще немає жодної опублікованої статті"
           buttonText="Написати статтю"
           href="/new-article"
+        />
+      ) : articles.length === 0 && source === 'author' ? (
+        <MessageNoStories
+          text="Цей користувач ще не публікував статей"
+          buttonText="Назад до статей"
         />
       ) : articles.length === 0 ? (
         <p className={css.statusText}>Статей поки немає.</p>

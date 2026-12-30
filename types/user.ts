@@ -1,4 +1,4 @@
-import type { Article } from './article';
+import type { ArticlesResponse } from './article';
 
 export interface User {
   _id: string;
@@ -14,15 +14,12 @@ export interface RegisterRequest {
   password: string;
 }
 
-export interface AuthorProfileReaponse {
+export interface AuthorProfileResponse extends ArticlesResponse {
   user: {
     _id: string;
     name: string;
     avatarUrl: string | null;
   };
-  articles: Article[];
-  totalArticles: number;
-  totalPages: number;
 }
 
 export interface PublicAuthor {

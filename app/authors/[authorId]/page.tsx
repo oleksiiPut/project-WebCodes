@@ -1,40 +1,45 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { cache } from 'react';
+import { isAxiosError } from 'axios';
+import { QueryClient, HydrationBoundary, dehydrate } from '@tanstack/react-query';
+import { api } from '@/app/api/api';
+import type { AuthorProfileResponse } from '@/types/user';
 import { AuthorClient } from './Authors.client';
-import { Metadata } from 'next';
-import { QueryClient } from '@tanstack/react-query';
-import { HydrationBoundary, dehydrate } from '@tanstack/react-query';
-import { getAuthorProfile } from '@/lib/api/clientApi';
 
-type Props = {
-  params: Promise<{ userId: string }>;
-};
+type Props = { params: Promise<{ authorId: string }> };
+
+const getAuthorData = cache(async (authorId: string) => {
+  try {
+    const { data } = await api.get<AuthorProfileResponse>(
+      `/users/${encodeURIComponent(authorId)}`, { params: { page: 1, perPage: 6 } },
+    );
+    return data;
+  } catch (error) {
+    if (isAxiosError(error) && [400, 404].includes(error.response?.status ?? 0)) notFound();
+    throw error;
+  }
+});
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { userId } = await params;
-  const data = await getAuthorProfile(userId, 1);
-
-  return {
-    title: `User: ${data.user.name}`,
-    description: `Profile of ${data.user.name}`,
-    openGraph: {
-      title: `User: ${data.user.name}`,
-      description: `Profile of ${data.user.name}`,
-      url: `https://website.com/users/${userId}`
-    }
-  };
+  const { authorId } = await params;
+  const { user } = await getAuthorData(authorId);
+  const title = `${user.name} | Щоденці`;
+  const description = `Профіль автора ${user.name}`;
+  return { title, description, openGraph: { title, description } };
 }
 
 export default async function AuthorPage({ params }: Props) {
-  const { userId } = await params;
+  const { authorId } = await params;
+  const data = await getAuthorData(authorId);
   const queryClient = new QueryClient();
-
-  await queryClient.prefetchQuery({
-    queryKey: ['author', userId, 1],
-    queryFn: () => getAuthorProfile(userId, 1)
+  queryClient.setQueryData(['author', { category: undefined, perPage: 6, authorId }], {
+    pages: [data], pageParams: [1],
   });
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
-      <AuthorClient />
+      <AuthorClient authorId={authorId} user={data.user} totalArticles={data.totalArticles} />
     </HydrationBoundary>
   );
 }

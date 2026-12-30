@@ -34,3 +34,12 @@
     font-size: 18px;
   }
 }
+
+.fallback {
+  display: grid;
+  place-items: center;
+  background-color: var(--surface, #f1deff);
+  color: var(--accent, #5b2d90);
+  font-size: 48px;
+  font-weight: 600;
+}

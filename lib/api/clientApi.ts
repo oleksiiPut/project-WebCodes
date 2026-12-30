@@ -1,6 +1,6 @@
 import type { ArticlesResponse, GetArticlesParams } from "@/types/article";
 import { Category } from '@/types/category';
-import type { LoginRequest, RegisterRequest, User, UsersResponse } from '@/types/user';
+import type { AuthorProfileResponse, LoginRequest, RegisterRequest, User, UsersResponse } from '@/types/user';
 import axios, { AxiosError, isAxiosError, type InternalAxiosRequestConfig } from 'axios';
 import type { ArticleDetailsData } from '@/types/articleDetails';
 import { useAuthStore } from '@/lib/store/authStore';
@@ -107,11 +107,16 @@ export async function getSavedArticles(page = 1, perPage = 6) {
   return data;
 }
 
-export async function getAuthorProfile(authorId: string, page: number) {
-  const { data } = await client.get(`/users/${authorId}`, {
-    params: { page }
-  });
-
+export async function getAuthorProfile(
+  authorId: string,
+  page = 1,
+  perPage = 6,
+  signal?: AbortSignal,
+): Promise<AuthorProfileResponse> {
+  const { data } = await client.get<AuthorProfileResponse>(
+    `/users/${encodeURIComponent(authorId)}`,
+    { params: { page, perPage }, signal },
+  );
   return data;
 }
 
