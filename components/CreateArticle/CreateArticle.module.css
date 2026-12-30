@@ -1,5 +1,5 @@
 .section {
-  padding-block: 24px 64px;
+  padding-block: 32px 64px;
 }
 
 .content {
@@ -23,10 +23,10 @@
 
 @media (min-width: 1440px) {
   .section {
-    padding-block: 64px;
+    padding-block: 48px 64px;
   }
 
   .content > h1 {
-    font-size: 52px;
+    font-size: 56px;
   }
 }
