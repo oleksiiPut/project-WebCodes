@@ -72,6 +72,7 @@ export default function ArticlePage({ articleId }: { articleId: string }) {
           desktopPerPage={3}
           tabletPerPage={2}
           mobilePerPage={3}
+          articleId={state.article._id}
         />
       </>
     );

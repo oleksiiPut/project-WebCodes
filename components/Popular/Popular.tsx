@@ -2,11 +2,11 @@
 
 import { useState, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { getPopularArticles } from '@/lib/api/clientApi';
+import Link from "next/link";
+import { getPopularArticles, getRecommendedArticles } from '@/lib/api/clientApi';
 import MessageNoStories from "@/components/MessageNoStories/MessageNoStories";
 import Loader from '../Loader/Loader';
 import ArticlesCard from '@/components/ArticlesCard/ArticlesCard';
-import ActionButton from '../ActionButton/ActionButton';
 import styles from './Popular.module.css';
 
 interface PopularProps {
@@ -14,7 +14,8 @@ interface PopularProps {
   desktopPerPage: number;
   tabletPerPage: number;
   mobilePerPage: number;
-  categoryId?: string;
+  articleId?: string;
+  showViewAll?: boolean;
 }
 
 export default function Popular({
@@ -22,7 +23,8 @@ export default function Popular({
   desktopPerPage,
   tabletPerPage,
   mobilePerPage,
-  categoryId,
+  articleId,
+  showViewAll = !articleId,
 }: PopularProps) {
     const [perPage, setPerPage] = useState(desktopPerPage);
   
@@ -44,8 +46,11 @@ export default function Popular({
   }, [desktopPerPage, tabletPerPage, mobilePerPage]);
 
   const {data, isLoading, isError} = useQuery({
-    queryKey: ["articles", "popular", perPage, categoryId],
-    queryFn: () => getPopularArticles(perPage) 
+    queryKey: ['articles', articleId? 'recommended' : 'popular', perPage, articleId],
+    queryFn: () => 
+      articleId
+        ? getRecommendedArticles(articleId, perPage)
+        : getPopularArticles(perPage) 
   })
 
   if (isLoading) {
@@ -83,12 +88,14 @@ export default function Popular({
           </ul>
           )}
 
-          <ActionButton
-            text="Переглянути всі"
+          {showViewAll && (
+            <Link
             href={`/articles`}
-            variant="primary"
-            className={styles.actionButton}
-          />
+            className={`button-primary ${styles.actionButton}`}
+            >
+              Переглянути всі
+            </Link>
+          )}
         </div>
       </div>
     </section>

@@ -1,8 +1,8 @@
 'use client';
 
+import Link from "next/link";
 import Image from 'next/image';
 import type { Article } from '@/types/article';
-import ActionButton from '../ActionButton/ActionButton';
 import styles from './ArticlesCard.module.css';
 
 interface ArticlesCardProps {
@@ -33,12 +33,13 @@ export default function ArticlesCard({ article }: ArticlesCardProps) {
           </span>
         </div>
         <div className={styles.actions}>
-          <ActionButton
-            text="Переглянути статтю"
+          <Link
             href={`/articles/${article._id}`}
-            variant="secondary"
-            className={styles.actionButton}
-          />
+            className={`button-secondary ${styles.actionButton}`}
+          >
+            Переглянути статтю
+          </Link>
+          {/* Here must be SaveArticleAction Component.  */}
           <button className={styles.saveButton} type="button">
             <svg className={styles.saveIcon} width={24} height={24} aria-hidden="true">
               <use href="/images/sprite.svg#icon-bookmark" />

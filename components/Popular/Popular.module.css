@@ -31,9 +31,13 @@
 
 /* Tablet */
 @media (min-width: 768px) {
+  .title {
+    font-size: 44px;
+  }
+
   .grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 24px 32px;
+    gap: 32px 24px;
   }
 }
 
