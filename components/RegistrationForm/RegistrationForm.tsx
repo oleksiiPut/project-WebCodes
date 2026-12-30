@@ -1,4 +1,5 @@
 "use client";
+
 import { Formik, Form, Field, ErrorMessage, type FormikHelpers } from "formik";
 import * as Yup from "yup";
 import Link from "next/link";
@@ -6,11 +7,11 @@ import { useRouter } from "next/navigation";
 import { isAxiosError } from "axios";
 import toast from "react-hot-toast";
 import { register } from "@/lib/api/clientApi";
+import { clearPrivateQueries } from "@/lib/query/privateCache";
 import { useAuthStore } from "@/lib/store/authStore";
 import type { RegisterRequest } from "@/types/user";
 import Loader from "@/components/Loader/Loader";
 import css from "./RegistrationForm.module.css";
-
 
 const validationSchema = Yup.object({
   name: Yup.string()
@@ -54,6 +55,7 @@ export default function RegistrationForm() {
         email: values.email.trim(),
         password: values.password,
       });
+      await clearPrivateQueries();
       setUser(user);
       toast.success("Реєстрація успішна!");
       router.push("/profile");
@@ -75,9 +77,7 @@ export default function RegistrationForm() {
         {({ errors, touched, isSubmitting }) => (
           <Form className={css.form} method="post" noValidate>
             <div className={css.group}>
-              <label htmlFor="name">
-                Ім&apos;я та Прізвище*
-              </label>
+              <label htmlFor="name">Ім&apos;я та Прізвище*</label>
               <Field
                 id="name"
                 name="name"
@@ -97,9 +97,7 @@ export default function RegistrationForm() {
             </div>
 
             <div className={css.group}>
-              <label htmlFor="email">
-                Пошта*
-              </label>
+              <label htmlFor="email">Пошта*</label>
               <Field
                 id="email"
                 name="email"
@@ -119,9 +117,7 @@ export default function RegistrationForm() {
             </div>
 
             <div className={css.group}>
-              <label htmlFor="password">
-                Пароль*
-              </label>
+              <label htmlFor="password">Пароль*</label>
               <Field
                 id="password"
                 name="password"
