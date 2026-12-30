@@ -7,6 +7,8 @@ type Props = {
   params: Promise<{ articleId: string }>;
 };
 
+const FALLBACK_IMAGE = "/images/seo/article-fallback.jpg";
+
 type ArticleMetadataSource = {
   title: string;
   content: string;
@@ -85,13 +87,13 @@ function resolveImageUrl(imageUrl: string | undefined, metadataBase: URL): strin
     }
   }
 
-  return new URL("/images/home/hero.png", metadataBase).toString();
+  return new URL(FALLBACK_IMAGE, metadataBase).toString();
 }
 
 function createFallbackMetadata(metadataBase: URL): Metadata {
   const title = "Стаття | Щоденці";
   const description = "Читайте цікаві історії у Щоденцях.";
-  const image = new URL("/images/home/hero.png", metadataBase).toString();
+  const image = new URL(FALLBACK_IMAGE, metadataBase).toString();
 
   return {
     metadataBase,
