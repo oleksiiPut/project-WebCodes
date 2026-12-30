@@ -1,5 +1,5 @@
 .wrapper {
-    margin-bottom: 24px;
+    margin-bottom: 40px;
 }
 
 .mobileWrapper {
@@ -39,10 +39,7 @@
 }
 
 @media (min-width: 768px) {
-    .wrapper {
-        margin-bottom: 32px;
-    }
-
+    
     .mobileWrapper {
         display: none;
     }
@@ -76,6 +73,10 @@
     .tabBtn:hover:not(.activeTab),
     .activeTab {
         background-color: rgb(0 0 0 / 5%);
+    }
+
+    .activeTab {
+        font-weight: 500;
     }
 }
 
