@@ -1,0 +1,116 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  margin: 0;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cover {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 2;
+  background: #d9d9d9;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.image {
+  object-fit: cover;
+}
+
+.placeholder {
+  width: 23%;
+  max-width: 160px;
+  height: auto;
+}
+
+.file {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.upload {
+  align-self: flex-start;
+  min-height: 32px;
+  margin-top: 16px;
+  padding: 4px 10px;
+}
+
+.title,
+.article {
+  display: block;
+  field-sizing: content;
+  resize: vertical;
+  overflow-wrap: anywhere;
+}
+
+.title {
+  min-height: 40px;
+  max-height: 160px;
+}
+
+.article {
+  min-height: 184px;
+}
+
+.select {
+  min-height: 40px;
+  appearance: none;
+  padding-right: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
+  background-position: right 8px center;
+  background-repeat: no-repeat;
+  background-size: 24px;
+}
+
+.select:invalid {
+  color: var(--color-placeholder);
+}
+
+.select option {
+  color: var(--color-text);
+  background: var(--color-surface);
+}
+
+.retry {
+  text-decoration: underline;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin-top: 8px;
+}
+
+@media (min-width: 768px) {
+  .actions {
+    flex-direction: row;
+  }
+
+  .actions > button {
+    width: 196px;
+  }
+}

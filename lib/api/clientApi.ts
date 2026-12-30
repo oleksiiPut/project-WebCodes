@@ -1,6 +1,7 @@
+import type { ArticlesResponse, GetArticlesParams } from "@/types/article";
+import { Category } from '@/types/category';
+import type { AuthorProfileResponse, LoginRequest, RegisterRequest, User, UsersResponse } from '@/types/user';
 import axios, { AxiosError, isAxiosError, type InternalAxiosRequestConfig } from 'axios';
-import type { LoginRequest, RegisterRequest, User } from '@/types/user';
-import type { ArticlesResponse } from '@/types/article';
 import type { ArticleDetailsData } from '@/types/articleDetails';
 import { useAuthStore } from '@/lib/store/authStore';
 import { refreshSession } from './authApi';
@@ -103,6 +104,19 @@ export async function getSavedArticles(page = 1, perPage = 6) {
   const { data } = await client.get<ArticlesResponse>('/users/me/saved', {
     params: { page, perPage }
   });
+  return data;
+}
+
+export async function getAuthorProfile(
+  authorId: string,
+  page = 1,
+  perPage = 6,
+  signal?: AbortSignal,
+): Promise<AuthorProfileResponse> {
+  const { data } = await client.get<AuthorProfileResponse>(
+    `/users/${encodeURIComponent(authorId)}`,
+    { params: { page, perPage }, signal },
+  );
   return data;
 }
 
@@ -209,12 +223,63 @@ export async function getArticleById(
 }
 
 export async function getPopularArticles(perPage = 3) {
-  const { data } = await client.get<ArticlesResponse>("/articles", {
+  const { data } = await client.get<ArticlesResponse>('/articles', {
     params: {
       page: 1,
       perPage,
-      type: "popular",
-    },
+      type: 'popular'
+    }
+  });
+  return data;
+}
+export const getCategories = async (signal?: AbortSignal): Promise<Category[]> => {
+  const { data } = await client.get<Category[]>('/categories', { signal });
+  return data;
+};
+
+export const getArticles = async (
+  params: GetArticlesParams,
+  signal?: AbortSignal
+): Promise<ArticlesResponse> => {
+  const { data } = await client.get<ArticlesResponse>('/articles', {
+    params,
+    signal,
+  });
+  return data;
+};
+
+export const getOwnArticles = async (
+  page: number,
+  perPage: number,
+  signal?: AbortSignal
+): Promise<ArticlesResponse> => {
+  const { data } = await client.get<ArticlesResponse>('/users/me/articles', {
+    params: { page, perPage },
+    signal,
+  });
+  return data;
+};
+
+export async function createArticle(payload: FormData): Promise<string | null> {
+  const { data } = await client.post('/articles', payload, { timeout: 35000 });
+  // The article itself contains an "article" text field, so only consider
+  // objects when extracting an ID from wrapped or unwrapped responses.
+  for (const candidate of [data?.data?.article, data?.article, data?.data, data]) {
+    if (!candidate || typeof candidate !== 'object') continue;
+    const id = candidate._id ?? candidate.id ?? candidate.articleId;
+    if (typeof id === 'string' && id.trim()) return id;
+  }
+  return null;
+}
+
+export async function getAuthors(
+  page = 1,
+  perPage = 6,
+  signal?: AbortSignal,
+): Promise<UsersResponse> {
+  const { data } = await client.get<UsersResponse>('/users', {
+    params: { page, perPage },
+    signal,
   });
   return data;
 }
