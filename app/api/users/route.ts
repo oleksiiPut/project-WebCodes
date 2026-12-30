@@ -13,18 +13,24 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json(data);
   } catch (error) {
-    console.error("GET /api/users proxy error:", error);
     if (isAxiosError(error)) {
+      const status = error.response?.status ?? 500;
+      const message = error.response?.data?.message;
+      console.error("GET /api/users proxy error", {
+        status,
+        code: error.code,
+      });
       return NextResponse.json(
         {
           message:
-            error.response?.data?.message ??
-            error.message ??
-            "Не вдалося завантажити авторів",
+            status < 500 && typeof message === "string"
+              ? message
+              : "Не вдалося завантажити авторів",
         },
-        { status: error.response?.status ?? 500 },
+        { status },
       );
     }
+    console.error("GET /api/users proxy error", { status: 500 });
     return NextResponse.json({ message: "Помилка сервера" }, { status: 500 });
   }
 }
