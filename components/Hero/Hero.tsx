@@ -19,7 +19,7 @@ export default function Hero() {
 
         <div className={styles.imageWrap}>
           <Image
-            src="/images/home/hero.png"
+            src="/images/home/hero.webp"
             alt="Дівчина пише у блокноті за столом з чаєм"
             fill
             sizes="(min-width: 1440px) 640px, (min-width: 768px) 336px, 335px"
