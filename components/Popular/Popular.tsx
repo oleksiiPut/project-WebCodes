@@ -46,14 +46,16 @@ export default function Popular({
     return () => window.removeEventListener('resize', updatePerPage);
   }, [desktopPerPage, tabletPerPage, mobilePerPage]);
 
-  const {data, isLoading, isError} = useQuery({
-    queryKey: ['articles', articleId? 'recommended' : 'popular', perPage, articleId],
-    queryFn: () => 
+  const { data, isLoading: isQueryLoading, isError } = useQuery({
+    queryKey: ['articles', articleId ? 'recommended' : 'popular', perPage, articleId],
+    queryFn: () =>
       articleId
         ? getRecommendedArticles(articleId, perPage!)
         : getPopularArticles(perPage!),
-         
-  })
+    enabled: perPage !== null,
+  });
+
+  const isLoading = perPage === null || isQueryLoading;
 
   const articles = data?.articles ?? [];
 
