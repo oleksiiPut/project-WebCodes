@@ -305,3 +305,14 @@ export async function getAuthors(
   });
   return data;
 }
+
+export async function getRecommendedArticles(articleId: string, perPage = 3) {
+  const { data } = await client.get<ArticlesResponse>("/articles/recommended", {
+    params: {
+      page: 1,
+      perPage,
+      articleId,
+    },
+  });
+  return data;
+}

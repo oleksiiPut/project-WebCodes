@@ -6,9 +6,14 @@ export interface Article {
   category: {
     _id: string;
     name: string;
+    slug?: string;
   };
   rate: number;
-  ownerId: { _id: string; name: string; avatarUrl?: string };
+  ownerId: { 
+    _id: string; 
+    name: string; 
+    avatarUrl?: string 
+  };
   date: string;
 }
 
