@@ -85,6 +85,7 @@ export default function HabbitsArticles({
   showPagination: overrideShowPagination,
 }: HabbitsArticlesProps) {
   const config = ARTICLES_CONFIG[source];
+  const queryRoot = source === 'saved' ? 'savedArticles' : source;
   const showFilters = overrideShowFilters ?? config.showFilters;
   const showPagination = overrideShowPagination ?? config.showPagination;
 
@@ -97,7 +98,7 @@ export default function HabbitsArticles({
   function handleCategoryChange(category: string | undefined) {
     if (category === selectedCategory) return;
     queryClient.removeQueries({
-      queryKey: [source, { category, perPage, authorId }],
+      queryKey: [queryRoot, { category, perPage, authorId }],
       exact: true,
       type: 'inactive',
     });
@@ -129,7 +130,8 @@ export default function HabbitsArticles({
     isFetchingNextPage,
     fetchNextPage,
   } = useInfiniteQuery({
-    queryKey: [source, { category: selectedCategory, perPage, authorId }],
+    queryKey: [queryRoot, { category: selectedCategory, perPage, authorId }],
+    enabled: source !== 'saved' || Boolean(authorId),
     initialPageParam: 1,
     staleTime: source === 'author' ? 30_000 : 0,
     queryFn: ({ pageParam, signal }) =>
@@ -154,7 +156,10 @@ export default function HabbitsArticles({
     }
   }, [isError]);
 
-  const articles = data?.pages.flatMap((page) => page.articles) ?? [];
+  const allArticles = data?.pages.flatMap((page) => page.articles) ?? [];
+  const articles = source === 'saved'
+    ? Array.from(new Map(allArticles.map((article) => [article._id, article])).values())
+    : allArticles;
 
   return (
     <>
@@ -171,6 +176,12 @@ export default function HabbitsArticles({
         <Loader className={css.loader} />
       ) : isError && articles.length === 0 ? (
         <p className={css.statusText} role="alert">Не вдалося завантажити статті.</p>
+      ) : articles.length === 0 && source === 'saved' ? (
+        <MessageNoStories
+          text="У вас ще немає збережених статей, мерщій збережіть вашу першу статтю!"
+          buttonText="До статей"
+          href="/articles"
+        />
       ) : articles.length === 0 && source === 'my' ? (
         <MessageNoStories
           text="У вас ще немає жодної опублікованої статті"

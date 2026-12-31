@@ -12,12 +12,16 @@ export default function ProfileInfo() {
 
     const { data, isLoading } = useQuery({
       queryKey: ["my", user?._id, "count"],
-        queryFn: () => getOwnArticles(1, 1),
-      enabled: Boolean(user),
+        queryFn: ({ signal }) => getOwnArticles(1, 1, signal),
+      enabled: Boolean(user?._id),
     });
 
-    if (!user || isLoading) {
+    if (!user?._id || isLoading) {
         return <Loader />; 
+    }
+
+    if (!data) {
+        return <p role="alert">Не вдалося завантажити кількість статей.</p>;
     }
 
     return (
@@ -26,7 +30,7 @@ export default function ProfileInfo() {
                 <AuthorInfo
                     avatarUrl={user.avatarUrl}
                     name={user.name}
-                    articlesAmount={data?.totalArticles ?? 0}
+                    articlesAmount={data.totalArticles}
                 />
             </div>
         </section>
