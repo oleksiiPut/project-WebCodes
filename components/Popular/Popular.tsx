@@ -6,6 +6,7 @@ import Link from "next/link";
 import { getPopularArticles, getRecommendedArticles } from '@/lib/api/clientApi';
 import MessageNoStories from "@/components/MessageNoStories/MessageNoStories";
 import Loader from '../Loader/Loader';
+import Container from '@/components/Container/Container';
 import ArticlesCard from '@/components/ArticlesCard/ArticlesCard';
 import styles from './Popular.module.css';
 
@@ -26,9 +27,9 @@ export default function Popular({
   articleId,
   showViewAll = !articleId,
 }: PopularProps) {
-    const [perPage, setPerPage] = useState(desktopPerPage);
+  const [perPage, setPerPage] = useState<number | null>(null);
   
-      useEffect(() => {
+  useEffect(() => {
     const updatePerPage = () => {
       const width = window.innerWidth;
       if (width >= 1440) {
@@ -40,7 +41,7 @@ export default function Popular({
       }
     };
 
-        updatePerPage();
+    updatePerPage();
     window.addEventListener('resize', updatePerPage);
     return () => window.removeEventListener('resize', updatePerPage);
   }, [desktopPerPage, tabletPerPage, mobilePerPage]);
@@ -49,55 +50,50 @@ export default function Popular({
     queryKey: ['articles', articleId? 'recommended' : 'popular', perPage, articleId],
     queryFn: () => 
       articleId
-        ? getRecommendedArticles(articleId, perPage)
-        : getPopularArticles(perPage) 
+        ? getRecommendedArticles(articleId, perPage!)
+        : getPopularArticles(perPage!),
+         
   })
-
-  if (isLoading) {
-    return <Loader />;
-  }
-
-  if (isError) {
-    return <p>Не вдалось завантажити популярні історії</p>;
-  }
-
-  if (!data || data.articles.length === 0) {
-    return (
-      <MessageNoStories
-        text="Популярних історій поки немає"
-        buttonText="До статей"
-      />
-    );
-  }
 
   const articles = data?.articles ?? [];
 
   return (
-    <section className={`surface section-large`}>
-      <div className={`container`}>
+    <section className={`surface ${styles.section}`}>
+      <Container>
         <div className={styles.content}>
           <h2 className={styles.title}>{title}</h2>
           {isLoading && <Loader />}
-          {!isLoading && articles.length > 0 && (
-          <ul className={styles.grid} role="list">
-            {articles.map((article) => (
-              <li className={styles.item} key={article._id}>
-                <ArticlesCard article={article} />
-              </li>
-            ))}
-          </ul>
+          {isError && <p>Не вдалось завантажити популярні історії</p>}
+          {!isLoading && !isError && articles.length === 0 && (
+            <MessageNoStories
+              text="Популярних історій поки немає"
+              buttonText="До статей"
+            />
           )}
 
-          {showViewAll && (
-            <Link
-            href={`/articles`}
-            className={`button-primary ${styles.actionButton}`}
-            >
-              Переглянути всі
-            </Link>
+          {!isLoading && !isError && articles.length > 0 && (
+            <>
+              <ul className={styles.grid} role="list">
+                {articles.map((article) => (
+                  <li className={styles.item} key={article._id}>
+                    <ArticlesCard article={article} />
+                  </li>
+                ))}
+              </ul>
+
+              {showViewAll && (
+                <Link
+                  href={`/articles`}
+                  className={`button-primary ${styles.actionButton}`}
+                >
+                  Переглянути всі
+                </Link>
+              )} 
+            </>   
           )}
+
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

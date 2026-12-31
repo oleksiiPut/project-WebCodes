@@ -9,6 +9,13 @@ interface ArticlesCardProps {
   article: Article;
 }
 
+function formatDate(dateString: string): string {
+  if (!dateString) return '';
+  const [year, month, day] = dateString.split('T')[0].split('-');
+  if (!year || !month || !day) return dateString;
+  return `${day}.${month}.${year}`;
+}
+
 export default function ArticlesCard({ article }: ArticlesCardProps) {
   return (
     <article className={styles.card}>
@@ -24,7 +31,7 @@ export default function ArticlesCard({ article }: ArticlesCardProps) {
         <h3 className={styles.title}>{article.title}</h3>
         <p className={styles.author}>{article.ownerId.name}</p>
         <div className={styles.meta}>
-          <span className={styles.date}>{article.date}</span>
+          <span className={styles.date}>{formatDate(article.date)}</span>
           <span className={styles.rating}>
             {article.rate}
             <svg className={styles.saveIcon} width={16} height={16} aria-hidden="true">
