@@ -113,9 +113,14 @@ export async function login(payload: LoginRequest) {
   return data;
 }
 
-export async function getSavedArticles(page = 1, perPage = 6) {
+export async function getSavedArticles(
+  page = 1,
+  perPage = 6,
+  signal?: AbortSignal,
+) {
   const { data } = await client.get<ArticlesResponse>("/users/me/saved", {
     params: { page, perPage },
+    signal,
   });
   return data;
 }
