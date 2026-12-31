@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { isAxiosError } from "axios";
 import toast from "react-hot-toast";
 import { login } from "@/lib/api/clientApi";
+import { clearPrivateQueries } from "@/lib/query/privateCache";
 import { useAuthStore } from "@/lib/store/authStore";
 import type { LoginRequest } from "@/types/user";
 import Loader from "@/components/Loader/Loader";
@@ -29,8 +30,7 @@ const initialValues: LoginRequest = { email: "", password: "" };
 function getErrorMessage(error: unknown) {
   if (isAxiosError(error)) {
     const status = error.response?.status;
-    if (status === 401 || status === 403)
-      return "Неправильна пошта або пароль";
+    if (status === 401 || status === 403) return "Неправильна пошта або пароль";
     if (status === 400) return "Перевірте правильність введених даних";
     if (!error.response) return "Немає зв'язку з сервером";
   }
@@ -50,6 +50,7 @@ export default function LoginForm() {
         email: values.email.trim(),
         password: values.password,
       });
+      await clearPrivateQueries();
       setUser(user);
       toast.success("Вхід успішний!");
       router.push("/profile");
