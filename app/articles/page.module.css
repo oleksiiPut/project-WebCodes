@@ -1,9 +1,10 @@
 .section {
-    padding-block: 32px;
+    padding-block: 32px 64px;
+    background: #fbf5ff;
 }
 
 @media (min-width: 1440px) {
     .section {
-        padding-block: 48px 112px;
+        padding-block: 48px 72px;
     }
 }
