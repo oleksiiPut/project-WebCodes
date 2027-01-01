@@ -1,6 +1,6 @@
 .section {
     padding-block: 32px 64px;
-    background: #fbf5ff;
+    background: var(--color-surface);
 }
 
 @media (min-width: 1440px) {

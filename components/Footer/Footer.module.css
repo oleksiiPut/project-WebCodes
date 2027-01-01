@@ -1,6 +1,6 @@
 .footer {
   width: 100%;
-  background-color: #f1deff;
+  background-color: var(--color-accent-lighter);
   padding: 48px 20px;
 }
 
@@ -50,7 +50,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #000000;
+  color: var(--color-text);
 }
 
 .socialIcon {
@@ -83,7 +83,7 @@
   justify-content: center;
   gap: 4px;
   padding: 8px;
-  color: #000000;
+  color: var(--color-text);
   text-decoration: none;
 }
 
@@ -116,7 +116,7 @@
   text-align: center;
   font-size: 12px;
   line-height: 1.5;
-  color: #000000;
+  color: var(--color-text);
 }
 
 /* Tablet */

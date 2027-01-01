@@ -25,7 +25,15 @@ const manrope = Manrope({
 export const metadata = { title: "Щоденці" };
 export default function Layout({ children }: { children: ReactNode }) {
   return (
-    <html lang="uk">
+    <html lang="uk" data-theme="light" suppressHydrationWarning>
+      <head>
+        {/* Ставить збережену тему до показу сторінки, щоб екран не блимав */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}`,
+          }}
+        />
+      </head>
       <body className={`${inter.variable} ${manrope.variable}`}>
         <TanStackProvider>
           <AuthProvider>

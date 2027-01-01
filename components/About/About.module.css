@@ -44,3 +44,8 @@
     font-size: 26px;
   }
 }
+
+/* Dark theme: black icons become white */
+:global([data-theme="dark"]) .item img {
+  filter: invert(1);
+}

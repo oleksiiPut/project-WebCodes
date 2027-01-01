@@ -1,6 +1,6 @@
 .profile {
   padding: 32px 0 64px 0;
-  background: #fbf5ff;
+  background: var(--color-surface);
 }
 
 .profileAvatar {
@@ -16,7 +16,7 @@
   font-size: 28px;
   line-height: 1.2;
   letter-spacing: -0.01em;
-  color: #000;
+  color: var(--color-text);
   margin-top: 40px;
   margin-bottom: 40px;
 }
@@ -38,12 +38,12 @@
 
 .paginationBtn:hover,
 .paginationBtn:focus {
-  background: #f1deff;
-  color: #000;
+  background: var(--color-accent-lighter);
+  color: var(--color-text);
 }
 
 .paginationBtn:active {
-  background: #b84cff;
+  background: var(--color-accent-active);
 }
 
 .paginationBtn.disabled {
