@@ -1,17 +1,18 @@
-'use client';
+"use client";
 
 import Link from "next/link";
-import Image from 'next/image';
-import type { Article } from '@/types/article';
-import styles from './ArticlesCard.module.css';
+import Image from "next/image";
+import SaveArticleAction from "@/components/SaveArticleAction/SaveArticleAction";
+import type { Article } from "@/types/article";
+import styles from "./ArticlesCard.module.css";
 
 interface ArticlesCardProps {
   article: Article;
 }
 
 function formatDate(dateString: string): string {
-  if (!dateString) return '';
-  const [year, month, day] = dateString.split('T')[0].split('-');
+  if (!dateString) return "";
+  const [year, month, day] = dateString.split("T")[0].split("-");
   if (!year || !month || !day) return dateString;
   return `${day}.${month}.${year}`;
 }
@@ -34,7 +35,12 @@ export default function ArticlesCard({ article }: ArticlesCardProps) {
           <span className={styles.date}>{formatDate(article.date)}</span>
           <span className={styles.rating}>
             {article.rate}
-            <svg className={styles.saveIcon} width={16} height={16} aria-hidden="true">
+            <svg
+              className={styles.saveIcon}
+              width={16}
+              height={16}
+              aria-hidden="true"
+            >
               <use href="/images/sprite.svg#icon-bookmark" />
             </svg>
           </span>
@@ -46,12 +52,11 @@ export default function ArticlesCard({ article }: ArticlesCardProps) {
           >
             Переглянути статтю
           </Link>
-          {/* Here must be SaveArticleAction Component.  */}
-          <button className={styles.saveButton} type="button">
-            <svg className={styles.saveIcon} width={24} height={24} aria-hidden="true">
-              <use href="/images/sprite.svg#icon-bookmark" />
-            </svg>
-          </button>
+          <SaveArticleAction
+            articleId={article._id}
+            ownerId={article.ownerId._id}
+            variant="icon"
+          />
         </div>
       </div>
     </article>
