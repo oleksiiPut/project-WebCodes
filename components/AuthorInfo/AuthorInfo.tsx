@@ -29,9 +29,10 @@ export default function AuthorInfo({
         </span>
       )}
       <div>
-        <h2 className={css.name}>{name}</h2>
+        <h1 className={css.name}>{name}</h1>
         <p className={css.saved}>
-          Опубліковано статей: <span className={css.span}>{articlesAmount}</span>
+          Опубліковано статей:{' '}
+          <span className={css.span}>{articlesAmount}</span>
         </p>
       </div>
     </>
