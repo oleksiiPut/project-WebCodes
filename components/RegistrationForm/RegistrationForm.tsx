@@ -58,8 +58,8 @@ export default function RegistrationForm() {
       });
       await clearPrivateQueries();
       setUser(user);
+      router.replace("/profile");
       toast.success("Реєстрація успішна!");
-      router.push("/profile");
     } catch (error) {
       toast.error(getErrorMessage(error));
     } finally {

@@ -61,8 +61,7 @@ export default function AuthNavigation() {
         clearIsAuthenticated();
         setIsLogoutModalOpen(false);
         setIsMenuOpen(false);
-        router.push("/");
-        router.refresh();
+        router.replace("/");
         return;
       }
 
