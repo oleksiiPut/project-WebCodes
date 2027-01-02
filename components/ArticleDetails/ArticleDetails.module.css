@@ -93,3 +93,8 @@
     font-size: 26px;
   }
 }
+
+/* Dark theme */
+:global([data-theme="dark"]) .save {
+  background: var(--color-accent-lighter);
+}

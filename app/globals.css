@@ -8,7 +8,34 @@
   --color-error: #b00101;
   --color-placeholder: rgb(0 0 0 / 60%);
   --color-border: rgb(0 0 0 / 15%);
+  --color-background: #fff;
+  --color-accent-active: #b84cff;
+  --color-overlay: rgb(0 0 0 / 5%);
   --radius-small: 8px;
+}
+
+/* Dark theme: the same variables with other values */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-text: #f3ecfa;
+  --color-background: #120b1a;
+  --color-surface: #1a1224;
+  --color-accent-lighter: #33214a;
+  --color-accent-active: #7a00cc;
+  --color-error: #ff8a8a;
+  --color-placeholder: rgb(255 255 255 / 65%);
+  --color-border: rgb(255 255 255 / 20%);
+  --color-overlay: rgb(255 255 255 / 8%);
+
+  /* Used in AuthorCard, AuthorInfo and OwnArticles */
+  --surface: #33214a;
+  --accent: #d9a6ff;
+  --avatar-bg: #46305f;
+  --media-bg: #46305f;
+  --border-color: rgb(255 255 255 / 20%);
+  --action-hover-bg: rgb(255 255 255 / 8%);
+  --text-secondary: #c4b5d4;
+  --error: #ff8a8a;
 }
 
 /* Box sizing */
@@ -29,7 +56,7 @@ body {
   font-size: 16px;
   line-height: 1.5;
   color: var(--color-text);
-  background-color: var(--color-white);
+  background-color: var(--color-background);
 }
 
 main {
@@ -176,12 +203,12 @@ picture {
 }
 
 .button-primary:active:not(:disabled) {
-  background: #b84cff;
+  background: var(--color-accent-active);
   color: var(--color-text);
 }
 
 .button-secondary {
-  background: rgb(0 0 0 / 5%);
+  background: var(--color-overlay);
   box-shadow: 0 0 0 1px var(--color-border);
 }
 
