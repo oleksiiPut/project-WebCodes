@@ -21,13 +21,24 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
         }
       } catch (error) {
         const store = useAuthStore.getState();
-        if (controller.signal.aborted || store.status !== "checking") return;
+        if (
+          controller.signal.aborted ||
+          (isAxiosError(error) && error.code === "ERR_CANCELED") ||
+          store.status !== "checking"
+        ) {
+          return;
+        }
         if (
           isAxiosError(error) &&
           [401, 403].includes(error.response?.status ?? 0)
         ) {
-          void clearPrivateQueries();
-          store.clearIsAuthenticated();
+          await clearPrivateQueries();
+          if (
+            !controller.signal.aborted &&
+            useAuthStore.getState().status === "checking"
+          ) {
+            store.clearIsAuthenticated();
+          }
         } else {
           store.setError();
         }

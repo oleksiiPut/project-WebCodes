@@ -52,8 +52,8 @@ export default function LoginForm() {
       });
       await clearPrivateQueries();
       setUser(user);
+      router.replace("/profile");
       toast.success("Вхід успішний!");
-      router.push("/profile");
     } catch (error) {
       toast.error(getErrorMessage(error));
     } finally {
