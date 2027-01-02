@@ -63,6 +63,7 @@ export default function LoginForm() {
 
   return (
     <>
+      <p className={css.subtitle}>Раді знову бачити ефективну людину!</p>
       <Formik
         initialValues={initialValues}
         validationSchema={validationSchema}
@@ -123,7 +124,7 @@ export default function LoginForm() {
         )}
       </Formik>
       <p className={css.switch}>
-        Ще не маєте акаунта?{" "}
+        Немає акаунту?{" "}
         <Link href="/auth/register" className={css.switchLink}>
           Зареєструватись
         </Link>

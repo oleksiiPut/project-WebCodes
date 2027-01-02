@@ -5,7 +5,9 @@ import TanStackProvider from "@/components/TanStackProvider/TanStackProvider";
 import AuthProvider from "@/components/AuthProvider/AuthProvider";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
+import SiteLayout from "@/components/SiteLayout/SiteLayout";
 
+import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Toaster } from "react-hot-toast";
 
@@ -22,16 +24,21 @@ const manrope = Manrope({
   display: "swap",
 });
 
-export const metadata = { title: "Щоденці" };
+export const metadata: Metadata = {
+  title: "Щоденці",
+  description:
+    "«Щоденці» — це блог про корисні звички, баланс і продуктивність. Прості ідеї та практики, які допоможуть бути ефективнішим щодня без зайвого стресу.",
+};
+
 export default function Layout({ children }: { children: ReactNode }) {
   return (
     <html lang="uk">
       <body className={`${inter.variable} ${manrope.variable}`}>
         <TanStackProvider>
           <AuthProvider>
-            <Header />
-            <main>{children}</main>
-            <Footer />
+            <SiteLayout header={<Header />} footer={<Footer />}>
+              {children}
+            </SiteLayout>
             <Toaster position="top-center" />
           </AuthProvider>
         </TanStackProvider>
