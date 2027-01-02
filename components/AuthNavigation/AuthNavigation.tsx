@@ -18,7 +18,7 @@ export default function AuthNavigation() {
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const [logoutError, setLogoutError] = useState<string | null>(null);
 
-  const { isAuthenticated, user } = useAuthStore();
+  const { isAuthenticated, user, status } = useAuthStore();
   const clearIsAuthenticated = useAuthStore(
     (state) => state.clearIsAuthenticated,
   );
@@ -112,7 +112,7 @@ export default function AuthNavigation() {
           )}
         </ul>
 
-        {isAuthenticated ? (
+        {status === "checking" ? null : isAuthenticated ? (
           <div className={css.authNav}>
             <Link href="/new-article" className={css.button}>
               Опублікувати статтю
@@ -237,7 +237,7 @@ export default function AuthNavigation() {
               )}
             </ul>
             <div className={css.burgerAuthNav}>
-              {isAuthenticated ? (
+              {status === "checking" ? null : isAuthenticated ? (
                 <>
                   <Link
                     href="/new-article"
