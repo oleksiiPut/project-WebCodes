@@ -11,6 +11,7 @@ import axios, {
   AxiosError,
   isAxiosError,
   type InternalAxiosRequestConfig,
+  type AxiosRequestConfig,
 } from "axios";
 import type { ArticleDetailsData } from "@/types/articleDetails";
 import { useAuthStore } from "@/lib/store/authStore";
@@ -31,7 +32,16 @@ const client = axios.create({
   timeout: 15000,
 });
 
-type RetryConfig = InternalAxiosRequestConfig & { _retry?: boolean };
+type BookmarkConfig = AxiosRequestConfig & { sessionVersion: number };
+type RetryConfig = InternalAxiosRequestConfig & {
+  _retry?: boolean;
+  sessionVersion?: number;
+};
+
+function isCurrentRequest(config?: RetryConfig): boolean {
+  return config?.sessionVersion === undefined ||
+    config.sessionVersion === useAuthStore.getState().sessionVersion;
+}
 
 function clearIsAuthenticated(): void {
   void clearPrivateQueries();
@@ -67,7 +77,7 @@ client.interceptors.response.use(
       url.includes("/auth/register");
 
     if (error.response?.status === 401) {
-      if (!original || isAuthEndpoint) {
+      if (!original || isAuthEndpoint || !isCurrentRequest(original)) {
         return Promise.reject(error);
       }
 
@@ -78,13 +88,14 @@ client.interceptors.response.use(
 
       original._retry = true;
       const session = await refreshSession();
+      if (!isCurrentRequest(original)) return Promise.reject(error);
 
       if (session.authenticated) {
         try {
           return await client(original);
         } catch (retryError) {
           const retryAxiosError = retryError as AxiosError;
-          if (retryAxiosError.response?.status === 401) {
+          if (retryAxiosError.response?.status === 401 && isCurrentRequest(original)) {
             clearIsAuthenticated();
           }
           return Promise.reject(retryError);
@@ -142,16 +153,27 @@ interface SavedArticlesResponse {
   savedArticles: string[];
 }
 
-export async function addSavedArticle(articleId: string) {
+export async function addSavedArticle(
+  articleId: string,
+  sessionVersion = useAuthStore.getState().sessionVersion,
+) {
+  const config: BookmarkConfig = { sessionVersion };
   const { data } = await client.post<SavedArticlesResponse>(
     `/users/me/saved/${encodeURIComponent(articleId)}`,
+    undefined,
+    config,
   );
   return data;
 }
 
-export async function removeSavedArticle(articleId: string) {
+export async function removeSavedArticle(
+  articleId: string,
+  sessionVersion = useAuthStore.getState().sessionVersion,
+) {
+  const config: BookmarkConfig = { sessionVersion };
   const { data } = await client.delete<SavedArticlesResponse>(
     `/users/me/saved/${encodeURIComponent(articleId)}`,
+    config,
   );
   return data;
 }

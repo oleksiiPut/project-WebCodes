@@ -39,7 +39,8 @@ export default function SaveArticleAction({
   className = "",
 }: SaveArticleActionProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const [isSaving, setIsSaving] = useState(false);
+  const pendingSave = useAuthStore((state) => state.pendingSave);
+  const isSaving = pendingSave?.articleId === articleId;
   const queryClient = useQueryClient();
   const authStatus = useAuthStore((state) => state.status);
   const user = useAuthStore((state) => state.user);
@@ -82,42 +83,59 @@ export default function SaveArticleAction({
       return;
     }
 
-    if (authStatus !== "authenticated" || !user || isSaving) {
-      return;
-    }
+    const auth = useAuthStore.getState();
+    if (auth.status !== "authenticated" || !auth.user) return;
 
-    setIsSaving(true);
+    const sessionVersion = auth.sessionVersion;
+    const token = auth.beginSave(articleId);
+    if (!token) return;
+
+    const wasSaved =
+      auth.user.savedArticles?.some((item: string | { _id: string }) =>
+        typeof item === "string" ? item === articleId : item._id === articleId,
+      ) ?? false;
+    const isCurrent = () => {
+      const current = useAuthStore.getState();
+      return current.status === "authenticated" &&
+        current.sessionVersion === sessionVersion &&
+        current.pendingSave?.token === token;
+    };
+
     try {
-      const result = isSaved
-        ? await removeSavedArticle(articleId)
-        : await addSavedArticle(articleId);
+      const result = wasSaved
+        ? await removeSavedArticle(articleId, sessionVersion)
+        : await addSavedArticle(articleId, sessionVersion);
 
+      if (!isCurrent()) return;
       const currentAuth = useAuthStore.getState();
-      if (currentAuth.status === "authenticated" && currentAuth.user) {
-        currentAuth.setUser({
-          ...currentAuth.user,
-          savedArticles: result.savedArticles,
-        });
-      }
+      if (!currentAuth.user) return;
+      currentAuth.setUser({
+        ...currentAuth.user,
+        savedArticles: result.savedArticles,
+      });
 
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: ["savedArticles"] }),
         queryClient.invalidateQueries({ queryKey: ["articles", "popular"] }),
       ]);
 
-      toast.success(
-        isSaved ? "Статтю видалено зі збережених" : "Статтю збережено",
-      );
+      if (isCurrent()) {
+        toast.success(
+          wasSaved ? "Статтю видалено зі збережених" : "Статтю збережено",
+        );
+      }
     } catch (error) {
-      console.error("Не вдалося змінити збереження статті:", error);
-      toast.error(getSaveErrorMessage(error));
+      if (isCurrent()) {
+        console.error("Не вдалося змінити збереження статті:", error);
+        toast.error(getSaveErrorMessage(error));
+      }
     } finally {
-      setIsSaving(false);
+      useAuthStore.getState().finishSave(token);
     }
   }
 
   const isDisabled =
-    authStatus === "checking" || authStatus === "error" || isSaving;
+    authStatus === "checking" || authStatus === "error" || pendingSave !== null;
 
   return (
     <>

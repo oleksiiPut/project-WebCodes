@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { ArticleDetailsData } from "@/types/articleDetails";
-import SaveArticleAction from "./SaveArticleAction";
+import SaveArticleAction from "@/components/SaveArticleAction/SaveArticleAction";
 import styles from "./ArticleDetails.module.css";
 
 export default function ArticleDetails({ article }: { article: ArticleDetailsData }) {
